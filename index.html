@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQUA Store - M DAUD S.M</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #0077B6;
+  --primary-light: #00B4D8;
+  --primary-dark: #023E8A;
+  --accent: #48CAE4;
+  --gold: #F4A261;
+  --bg: #020B18;
+  --bg2: #041524;
+  --bg3: #071F35;
+  --glass: rgba(255,255,255,0.05);
+  --glass-border: rgba(255,255,255,0.1);
+  --text: #E8F4FD;
+  --text-muted: #7BA3C0;
+  --success: #2DD4BF;
+  --danger: #F87171;
+  --card-radius: 20px;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND ANIMATED */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(0,119,182,0.18) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 80% at 80% 90%, rgba(0,180,216,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse 40% 40% at 50% 50%, rgba(72,202,228,0.05) 0%, transparent 70%);
+  animation: bgPulse 8s ease-in-out infinite alternate;
+}
+@keyframes bgPulse {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+/* GRID LINES */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: linear-gradient(rgba(0,119,182,0.06) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0,119,182,0.06) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+#app { position: relative; z-index: 1; }
+
+/* ====== HEADER ====== */
+header {
+  position: sticky; top: 0; z-index: 100;
+  padding: 0 24px;
+  background: rgba(2,11,24,0.85);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--glass-border);
+  height: 70px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo-area {
+  display: flex; align-items: center; gap: 12px; cursor: pointer;
+  user-select: none;
+}
+.logo-tap {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  transition: transform 0.15s;
+  position: relative;
+}
+.logo-tap:active { transform: scale(0.88); }
+.logo-tap.flash { animation: logoFlash 0.3s ease; }
+@keyframes logoFlash {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,180,216,0); }
+  50% { box-shadow: 0 0 0 8px rgba(0,180,216,0.4); }
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #fff, var(--accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.brand-sub { font-size: 10px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+
+.header-right { display: flex; align-items: center; gap: 12px; }
+
+.cart-btn {
+  position: relative;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 10px 18px;
+  color: var(--text);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  display: flex; align-items: center; gap: 8px;
+  transition: all 0.2s;
+}
+.cart-btn:hover { background: rgba(255,255,255,0.1); border-color: var(--primary); }
+.cart-badge {
+  position: absolute; top: -8px; right: -8px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff; border-radius: 50%; width: 20px; height: 20px;
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  animation: pop 0.3s ease;
+}
+@keyframes pop { 0%{transform:scale(0)} 60%{transform:scale(1.3)} 100%{transform:scale(1)} }
+
+/* ====== HERO ====== */
+.hero {
+  text-align: center;
+  padding: 70px 20px 50px;
+  position: relative;
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(0,180,216,0.12);
+  border: 1px solid rgba(0,180,216,0.3);
+  border-radius: 100px;
+  padding: 6px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 9vw, 90px);
+  letter-spacing: 3px;
+  line-height: 1.05;
+  margin-bottom: 16px;
+  background: linear-gradient(160deg, #ffffff 30%, var(--accent) 70%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p {
+  font-size: clamp(14px, 2vw, 17px);
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 36px;
+  line-height: 1.7;
+}
+.hero-stats {
+  display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+}
+.stat {
+  text-align: center;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--accent);
+}
+.stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+/* ====== CATEGORY FILTER ====== */
+.filter-section { padding: 0 24px 30px; }
+.filter-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.filter-pills {
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.pill {
+  padding: 8px 20px;
+  border-radius: 100px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.pill:hover { border-color: var(--primary); color: var(--text); }
+.pill.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ====== PRODUCT GRID ====== */
+.products-section { padding: 0 20px 80px; }
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 48px);
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* ====== PRODUCT CARD ====== */
+.product-card {
+  background: var(--bg2);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  display: flex; flex-direction: column;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0,180,216,0.4);
+  box-shadow: 0 20px 60px rgba(0,119,182,0.25);
+}
+.card-img-wrap {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--bg3);
+}
+.card-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.product-card:hover .card-img-wrap img { transform: scale(1.07); }
+.card-brand-tag {
+  position: absolute; top: 12px; left: 12px;
+  background: rgba(2,11,24,0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.card-stock-tag {
+  position: absolute; top: 12px; right: 12px;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 11px; font-weight: 600;
+}
+.stock-ok { background: rgba(45,212,191,0.15); color: var(--success); border: 1px solid rgba(45,212,191,0.3); }
+.stock-low { background: rgba(244,162,97,0.15); color: var(--gold); border: 1px solid rgba(244,162,97,0.3); }
+.stock-out { background: rgba(248,113,113,0.15); color: var(--danger); border: 1px solid rgba(248,113,113,0.3); }
+
+.card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-name { font-size: 17px; font-weight: 700; color: var(--text); }
+.card-promo {
+  font-size: 12px;
+  color: var(--gold);
+  background: rgba(244,162,97,0.1);
+  border-radius: 6px;
+  padding: 4px 10px;
+  display: none;
+}
+.card-promo.show { display: block; }
+.card-price { font-family: var(--font-display); font-size: 26px; color: var(--primary-light); letter-spacing: 1px; }
+.card-unit { font-size: 12px; color: var(--text-muted); margin-top: -4px; }
+.card-footer { padding: 0 18px 18px; display: flex; gap: 10px; }
+
+.btn-add {
+  flex: 1;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border: none; border-radius: 12px;
+  color: #fff; font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-add:hover { transform: scale(1.02); box-shadow: 0 4px 20px rgba(0,119,182,0.5); }
+.btn-add:active { transform: scale(0.97); }
+.btn-add:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.qty-ctrl {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--bg3);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 14px; font-weight: 600;
+}
+.qty-ctrl button {
+  background: none; border: none; color: var(--accent);
+  font-size: 18px; cursor: pointer; width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+.qty-ctrl button:hover { background: rgba(0,180,216,0.15); }
+
+/* ====== CART DRAWER ====== */
+.cart-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+
+.cart-drawer {
+  position: fixed; top: 0; right: -100%; z-index: 201;
+  width: min(420px, 100vw);
+  height: 100dvh;
+  background: var(--bg2);
+  border-left: 1px solid var(--glass-border);
+  display: flex; flex-direction: column;
+  transition: right 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.cart-drawer.open { right: 0; }
+
+.cart-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cart-header h2 { font-family: var(--font-display); font-size: 24px; letter-spacing: 2px; }
+.btn-close {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 10px; width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text); font-size: 18px;
+  transition: all 0.2s;
+}
+.btn-close:hover { background: rgba(248,113,113,0.15); border-color: var(--danger); color: var(--danger); }
+
+.cart-items { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.cart-empty {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px;
+  color: var(--text-muted);
+}
+.cart-empty .empty-icon { font-size: 52px; opacity: 0.3; }
+
+.cart-item {
+  background: var(--bg3);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex; gap: 12px; align-items: center;
+}
+.cart-item-img {
+  width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex-shrink: 0;
+}
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.cart-item-price { font-size: 13px; color: var(--accent); }
+.cart-item-unit { font-size: 11px; color: var(--text-muted); }
+.cart-item-qty { display: flex; align-items: center; gap: 8px; }
+.qty-btn {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  color: var(--text); font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.qty-btn:hover { background: rgba(0,180,216,0.15); border-color: var(--accent); }
+.qty-num { font-weight: 700; font-size: 15px; min-width: 20px; text-align: center; }
+
+.cart-footer { padding: 20px; border-top: 1px solid var(--glass-border); }
+.cart-summary { margin-bottom: 16px; }
+.summary-row { display: flex; justify-content: space-between; font-size: 14px; padding: 4px 0; color: var(--text-muted); }
+.summary-row.total { font-size: 18px; font-weight: 700; color: var(--text); border-top: 1px solid var(--glass-border); margin-top: 8px; padding-top: 12px; }
+.summary-row.total span:last-child { color: var(--accent); }
+
+.btn-checkout {
+  width: 100%; padding: 16px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none; border-radius: 14px;
+  color: #fff; font-family: var(--font-body);
+  font-size: 16px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+.btn-checkout:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,119,182,0.5); }
+.btn-checkout:active { transform: translateY(0); }
+
+/* ====== STRUK / RECEIPT MODAL ====== */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+
+.receipt-modal {
+  background: var(--bg2);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  animation: slideUp 0.4s ease;
+}
+@keyframes slideUp { from{transform:translateY(40px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+.receipt-header {
+  text-align: center;
+  padding: 32px 28px 20px;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  border-radius: 24px 24px 0 0;
+}
+.receipt-logo { font-size: 36px; margin-bottom: 8px; }
+.receipt-title { font-family: var(--font-display); font-size: 28px; letter-spacing: 3px; }
+.receipt-sub { font-size: 12px; color: rgba(255,255,255,0.7); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+.receipt-no { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+
+.receipt-body { padding: 24px 28px; }
+.receipt-info { margin-bottom: 20px; }
+.receipt-info-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,0.07); }
+.receipt-info-row span:first-child { color: var(--text-muted); }
+
+.receipt-items { margin-bottom: 20px; }
+.receipt-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.receipt-item-left .name { font-size: 14px; font-weight: 600; }
+.receipt-item-left .qty { font-size: 12px; color: var(--text-muted); }
+.receipt-item-right { font-size: 14px; font-weight: 600; color: var(--accent); text-align: right; }
+
+.receipt-totals { background: var(--bg3); border-radius: 14px; padding: 16px; }
+.receipt-total-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; }
+.receipt-total-row.grand { font-size: 18px; font-weight: 700; padding-top: 12px; border-top: 1px solid var(--glass-border); margin-top: 8px; }
+.receipt-total-row.grand span:last-child { color: var(--accent); font-family: var(--font-display); font-size: 22px; }
+
+.receipt-thank { text-align: center; padding: 16px; font-size: 13px; color: var(--text-muted); }
+
+.receipt-actions { padding: 0 28px 28px; display: flex; flex-direction: column; gap: 10px; }
+.btn-receipt {
+  width: 100%; padding: 14px;
+  border-radius: 12px; font-family: var(--font-body);
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; border: none;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-receipt.primary {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: #fff;
+}
+.btn-receipt.secondary {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+}
+.btn-receipt.ghost {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+}
+.btn-receipt:hover { transform: translateY(-2px); }
+
+/* ====== ADMIN PANEL ====== */
+.admin-overlay {
+  position: fixed; inset: 0; z-index: 400;
+  background: rgba(0,0,0,0.9);
+  backdrop-filter: blur(12px);
+  display: none; flex-direction: column;
+  overflow-y: auto;
+}
+.admin-overlay.open { display: flex; }
+.admin-panel {
+  max-width: 900px; margin: 0 auto;
+  width: 100%; padding: 30px 20px 60px;
+}
+.admin-top {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 32px;
+}
+.admin-title { font-family: var(--font-display); font-size: 36px; letter-spacing: 3px; }
+.admin-title span { color: var(--gold); }
+
+.admin-tabs {
+  display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap;
+}
+.admin-tab {
+  padding: 10px 22px; border-radius: 100px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass); color: var(--text-muted);
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: all 0.2s;
+}
+.admin-tab.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #000; font-weight: 700;
+}
+
+.admin-section { display: none; }
+.admin-section.active { display: block; }
+
+.product-list-admin { display: flex; flex-direction: column; gap: 14px; }
+.admin-product-item {
+  background: var(--bg3);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex; gap: 16px; align-items: center;
+}
+.admin-product-img { width: 70px; height: 70px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.admin-product-info { flex: 1; min-width: 0; }
+.admin-product-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.admin-product-meta { font-size: 13px; color: var(--text-muted); }
+.admin-product-meta span { color: var(--accent); }
+.admin-product-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-admin {
+  padding: 8px 16px; border-radius: 8px;
+  font-family: var(--font-body); font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; border: none;
+}
+.btn-edit { background: rgba(0,180,216,0.15); color: var(--accent); border: 1px solid rgba(0,180,216,0.3); }
+.btn-del { background: rgba(248,113,113,0.15); color: var(--danger); border: 1px solid rgba(248,113,113,0.3); }
+.btn-save { background: rgba(45,212,191,0.15); color: var(--success); border: 1px solid rgba(45,212,191,0.3); }
+
+/* FORM */
+.form-card {
+  background: var(--bg3);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 28px;
+}
+.form-title { font-size: 18px; font-weight: 700; margin-bottom: 24px; color: var(--accent); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group.full { grid-column: 1/-1; }
+.form-group label { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+.form-group input, .form-group select, .form-group textarea {
+  background: var(--bg2); border: 1px solid var(--glass-border);
+  border-radius: 10px; padding: 12px 14px;
+  color: var(--text); font-family: var(--font-body); font-size: 14px;
+  transition: border-color 0.2s; outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--primary);
+}
+.form-group textarea { height: 80px; resize: vertical; }
+.form-group select option { background: var(--bg2); }
+.btn-submit {
+  margin-top: 20px; width: 100%; padding: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none; border-radius: 12px;
+  color: #fff; font-family: var(--font-body);
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,119,182,0.4); }
+
+/* ====== TOAST ====== */
+.toast {
+  position: fixed; bottom: 30px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--bg2); border: 1px solid var(--glass-border);
+  border-radius: 100px; padding: 14px 24px;
+  font-size: 14px; font-weight: 600;
+  z-index: 999; transition: transform 0.4s ease;
+  display: flex; align-items: center; gap: 10px;
+  white-space: nowrap;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.success { border-color: rgba(45,212,191,0.4); }
+.toast.error { border-color: rgba(248,113,113,0.4); }
+
+/* ====== FOOTER ====== */
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  border-top: 1px solid var(--glass-border);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ====== RESPONSIVE ====== */
+@media(max-width: 600px) {
+  .hero h1 { font-size: 42px; }
+  .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .admin-product-item { flex-wrap: wrap; }
+  header { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- HEADER -->
+<header>
+  <div class="logo-area" id="logoTap">
+    <div class="logo-tap" id="logoBtn">💧</div>
+    <div>
+      <div class="brand-name">AQUA STORE</div>
+      <div class="brand-sub">M DAUD S.M · Preseller Resmi</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Keranjang
+      <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">✨ Preseller Premium Air Minum 2026</div>
+  <h1>HIDRASI<br>TERBAIK</h1>
+  <p>Aqua, Vit & Mizone tersedia dalam berbagai ukuran. Pesan sekarang, dapatkan harga terbaik langsung dari preseller resmi.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Brand Ternama</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Original</div></div>
+    <div class="stat"><div class="stat-num">Fast</div><div class="stat-label">Pengiriman</div></div>
+  </div>
+</section>
+
+<!-- FILTER -->
+<div class="filter-section">
+  <div class="filter-title">Filter Produk</div>
+  <div class="filter-pills">
+    <div class="pill active" onclick="filterProducts('all', this)">Semua</div>
+    <div class="pill" onclick="filterProducts('aqua', this)">💧 AQUA</div>
+    <div class="pill" onclick="filterProducts('vit', this)">🌿 VIT</div>
+    <div class="pill" onclick="filterProducts('mizone', this)">⚡ MIZONE</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section">
+  <div class="section-title">Produk Unggulan</div>
+  <div class="products-grid" id="productGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>💧 <strong>AQUA Store</strong> · Preseller Resmi M DAUD S.M · 2026</p>
+  <p style="margin-top:6px">📞 +62 856-9732-1423 · Harga dapat berubah sewaktu-waktu</p>
+</footer>
+</div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>🛒 KERANJANG</h2>
+    <button class="btn-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-summary">
+      <div class="summary-row"><span>Subtotal</span><span id="subtotal">Rp 0</span></div>
+      <div class="summary-row"><span>Jumlah Item</span><span id="itemCount">0 item</span></div>
+      <div class="summary-row total"><span>TOTAL</span><span id="totalPrice">Rp 0</span></div>
+    </div>
+    <button class="btn-checkout" onclick="doCheckout()">⚡ CHECKOUT SEKARANG</button>
+  </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="modal-overlay" id="receiptModal">
+  <div class="receipt-modal" id="receiptContent">
+    <div class="receipt-header">
+      <div class="receipt-logo">💧</div>
+      <div class="receipt-title">AQUA STORE</div>
+      <div class="receipt-sub">Preseller Resmi · M DAUD S.M</div>
+      <div class="receipt-no" id="receiptNo"></div>
+    </div>
+    <div class="receipt-body">
+      <div class="receipt-info">
+        <div class="receipt-info-row"><span>Tanggal</span><span id="rDate"></span></div>
+        <div class="receipt-info-row"><span>Waktu</span><span id="rTime"></span></div>
+        <div class="receipt-info-row"><span>Kasir</span><span>M DAUD S.M</span></div>
+        <div class="receipt-info-row"><span>Kontak</span><span>+6285697321423</span></div>
+      </div>
+      <div class="receipt-items" id="receiptItems"></div>
+      <div class="receipt-totals">
+        <div class="receipt-total-row"><span>Subtotal</span><span id="rSubtotal"></span></div>
+        <div class="receipt-total-row"><span>Diskon</span><span>-</span></div>
+        <div class="receipt-total-row grand"><span>TOTAL</span><span id="rTotal"></span></div>
+      </div>
+    </div>
+    <div class="receipt-thank">🙏 Terima kasih telah berbelanja!<br>Barang akan segera diproses.</div>
+    <div class="receipt-actions">
+      <button class="btn-receipt primary" onclick="sendWA()">📱 Kirim ke WhatsApp</button>
+      <button class="btn-receipt secondary" onclick="downloadReceipt()">⬇️ Download Struk</button>
+      <button class="btn-receipt ghost" onclick="closeReceipt()">✕ Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-top">
+      <div class="admin-title">⚙️ ADMIN <span>PANEL</span></div>
+      <button class="btn-close" onclick="closeAdmin()" style="width:44px;height:44px;font-size:20px">✕</button>
+    </div>
+    <div class="admin-tabs">
+      <div class="admin-tab active" onclick="switchTab('products', this)">📦 Produk</div>
+      <div class="admin-tab" onclick="switchTab('add', this)">➕ Tambah Produk</div>
+    </div>
+    <div class="admin-section active" id="tab-products">
+      <div class="product-list-admin" id="adminProductList"></div>
+    </div>
+    <div class="admin-section" id="tab-add">
+      <div class="form-card">
+        <div class="form-title" id="formTitle">➕ Tambah Produk Baru</div>
+        <input type="hidden" id="editIndex" value="-1">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nama Produk</label>
+            <input type="text" id="fName" placeholder="Aqua 600ml">
+          </div>
+          <div class="form-group">
+            <label>Brand</label>
+            <select id="fBrand">
+              <option value="aqua">AQUA</option>
+              <option value="vit">VIT</option>
+              <option value="mizone">MIZONE</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Harga (Rp)</label>
+            <input type="number" id="fPrice" placeholder="3000">
+          </div>
+          <div class="form-group">
+            <label>Satuan</label>
+            <select id="fUnit">
+              <option value="pcs">PCS</option>
+              <option value="box">BOX</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Stok</label>
+            <input type="number" id="fStock" placeholder="100">
+          </div>
+          <div class="form-group">
+            <label>Stok Minimum</label>
+            <input type="number" id="fMinStock" placeholder="10">
+          </div>
+          <div class="form-group full">
+            <label>URL Foto</label>
+            <input type="text" id="fImg" placeholder="https://...">
+          </div>
+          <div class="form-group full">
+            <label>Info Promo</label>
+            <textarea id="fPromo" placeholder="Beli 1 Box gratis 1 PCS, dll..."></textarea>
+          </div>
+        </div>
+        <button class="btn-submit" onclick="saveProduct()">💾 Simpan Produk</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Berhasil</div>
+
+<script>
+let products = [
+  { name:"Aqua 600ml", brand:"aqua", price:3000, unit:"pcs", stock:50, minStock:10, img:"https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=400", promo:"" },
+  { name:"Aqua 1.5L", brand:"aqua", price:6000, unit:"pcs", stock:30, minStock:5, img:"https://images.unsplash.com/photo-1581091870627-3d7c3a2b7f06?w=400", promo:"Beli 6 pcs diskon 5%!" },
+  { name:"Aqua 6L", brand:"aqua", price:18000, unit:"pcs", stock:20, minStock:3, img:"https://images.unsplash.com/photo-1523362628745-0c100150b504?w=400", promo:"" },
+  { name:"Vit 600ml", brand:"vit", price:2500, unit:"pcs", stock:80, minStock:15, img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400", promo:"" },
+  { name:"Vit 1.5L", brand:"vit", price:5000, unit:"pcs", stock:40, minStock:8, img:"https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=400", promo:"" },
+  { name:"Mizone Lychee", brand:"mizone", price:5000, unit:"pcs", stock:60, minStock:10, img:"https://images.unsplash.com/photo-1622480916113-cf3a63a1a4c9?w=400", promo:"⚡ Rasa favorit!" },
+  { name:"Mizone Orange", brand:"mizone", price:5000, unit:"pcs", stock:55, minStock:10, img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400", promo:"" },
+  { name:"Aqua Galon", brand:"aqua", price:22000, unit:"pcs", stock:8, minStock:5, img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400", promo:"Termasuk galon kosong!" },
+];
+
+let cart = [];
+let logoTapCount = 0;
+let logoTapTimer = null;
+let currentFilter = 'all';
+let lastOrderData = null;
+
+function fmt(n){ return 'Rp '+n.toLocaleString('id-ID'); }
+function uid(){ return 'ORD-'+Date.now().toString(36).toUpperCase(); }
+
+function stockStatus(p){
+  if(p.stock===0) return {cls:'stock-out', label:'Habis'};
+  if(p.stock<=p.minStock) return {cls:'stock-low', label:'Hampir Habis'};
+  return {cls:'stock-ok', label:'Tersedia'};
+}
+
+function renderProducts(){
+  const grid = document.getElementById('productGrid');
+  const filtered = currentFilter==='all'? products : products.filter(p=>p.brand===currentFilter);
+  grid.innerHTML = '';
+  filtered.forEach((p,idx)=>{
+    const realIdx = products.indexOf(p);
+    const s = stockStatus(p);
+    const inCart = cart.find(c=>c.idx===realIdx);
+    const qty = inCart? inCart.qty : 0;
+    grid.innerHTML += `
+    <div class="product-card">
+      <div class="card-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=400'">
+        <div class="card-brand-tag">${p.brand.toUpperCase()}</div>
+        <div class="card-stock-tag ${s.cls}">${s.label}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${p.name}</div>
+        ${p.promo? `<div class="card-promo show">🏷️ ${p.promo}</div>`:''}
+        <div class="card-price">${fmt(p.price)}</div>
+        <div class="card-unit">per ${p.unit} · Stok: ${p.stock} ${p.unit}</div>
+      </div>
+      <div class="card-footer">
+        ${p.stock===0
+          ? `<button class="btn-add" disabled>❌ Stok Habis</button>`
+          : qty===0
+            ? `<button class="btn-add" onclick="addToCart(${realIdx})">🛒 Tambah</button>`
+            : `<div class="qty-ctrl">
+                <button onclick="changeQty(${realIdx},-1)">−</button>
+                <span>${qty}</span>
+                <button onclick="changeQty(${realIdx},1)">+</button>
+               </div>
+               <button class="btn-add" style="flex:none;padding:12px 16px" onclick="addToCart(${realIdx})">+</button>`
+        }
+      </div>
+    </div>`;
+  });
+}
+
+function filterProducts(f, el){
+  currentFilter = f;
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts();
+}
+
+function addToCart(idx){
+  const p = products[idx];
+  if(p.stock===0) return;
+  const existing = cart.find(c=>c.idx===idx);
+  if(existing){
+    if(existing.qty < p.stock){ existing.qty++; }
+    else{ showToast('⚠️ Stok tidak mencukupi','error'); return; }
+  } else {
+    cart.push({idx, qty:1});
+  }
+  updateCartUI();
+  renderProducts();
+  showToast(`✅ ${p.name} ditambahkan`,'success');
+}
+
+function changeQty(idx, delta){
+  const existing = cart.find(c=>c.idx===idx);
+  if(!existing) return;
+  existing.qty += delta;
+  if(existing.qty<=0){ cart = cart.filter(c=>c.idx!==idx); }
+  else if(existing.qty > products[idx].stock){ existing.qty = products[idx].stock; }
+  updateCartUI();
+  renderProducts();
+}
+
+function removeFromCart(idx){
+  cart = cart.filter(c=>c.idx!==idx);
+  updateCartUI();
+  renderProducts();
+}
+
+function updateCartUI(){
+  const total = cart.reduce((s,c)=>s+products[c.idx].price*c.qty,0);
+  const count = cart.reduce((s,c)=>s+c.qty,0);
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = count;
+  badge.style.display = count>0? 'flex':'none';
+
+  const cartItems = document.getElementById('cartItems');
+  const cartFooter = document.getElementById('cartFooter');
+  if(cart.length===0){
+    cartItems.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛒</div><p>Keranjang kosong</p><p style="font-size:13px;color:var(--text-muted)">Tambahkan produk favoritmu!</p></div>`;
+    cartFooter.style.display='none';
+    return;
+  }
+  cartFooter.style.display='block';
+  cartItems.innerHTML = cart.map(c=>{
+    const p = products[c.idx];
+    return `<div class="cart-item">
+      <img class="cart-item-img" src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=100'">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.name}</div>
+        <div class="cart-item-price">${fmt(p.price)} / ${p.unit}</div>
+        <div class="cart-item-unit">Subtotal: ${fmt(p.price*c.qty)}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${c.idx},-1)">−</button>
+          <span class="qty-num">${c.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${c.idx},1)">+</button>
+        </div>
+        <button onclick="removeFromCart(${c.idx})" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:12px;">🗑 Hapus</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('subtotal').textContent = fmt(total);
+  document.getElementById('itemCount').textContent = count+' item';
+  document.getElementById('totalPrice').textContent = fmt(total);
+}
+
+function openCart(){ document.getElementById('cartOverlay').classList.add('open'); document.getElementById('cartDrawer').classList.add('open'); }
+function closeCart(){ document.getElementById('cartOverlay').classList.remove('open'); document.getElementById('cartDrawer').classList.remove('open'); }
+
+function doCheckout(){
+  if(cart.length===0){ showToast('❌ Keranjang kosong!','error'); return; }
+  const now = new Date();
+  const total = cart.reduce((s,c)=>s+products[c.idx].price*c.qty,0);
+  const orderId = uid();
+  lastOrderData = { cart:[...cart.map(c=>({...c,product:{...products[c.idx]}}))], total, orderId, now };
+
+  // Reduce stock
+  cart.forEach(c=>{ products[c.idx].stock -= c.qty; });
+
+  document.getElementById('receiptNo').textContent = '#'+orderId;
+  document.getElementById('rDate').textContent = now.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('rTime').textContent = now.toLocaleTimeString('id-ID');
+  document.getElementById('rSubtotal').textContent = fmt(total);
+  document.getElementById('rTotal').textContent = fmt(total);
+  document.getElementById('receiptItems').innerHTML = lastOrderData.cart.map(c=>`
+    <div class="receipt-item">
+      <div class="receipt-item-left">
+        <div class="name">${c.product.name}</div>
+        <div class="qty">${c.qty} ${c.product.unit} × ${fmt(c.product.price)}</div>
+      </div>
+      <div class="receipt-item-right">${fmt(c.product.price*c.qty)}</div>
+    </div>`).join('');
+
+  cart = [];
+  updateCartUI();
+  closeCart();
+  renderProducts();
+  document.getElementById('receiptModal').classList.add('open');
+}
+
+function closeReceipt(){ document.getElementById('receiptModal').classList.remove('open'); }
+
+function buildWAText(){
+  if(!lastOrderData) return '';
+  const {cart:items, total, orderId, now} = lastOrderData;
+  let txt = `🧾 *STRUK BELANJA - AQUA STORE*\n`;
+  txt += `━━━━━━━━━━━━━━━━━━━━\n`;
+  txt += `📋 No. Order: #${orderId}\n`;
+  txt += `📅 ${now.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})} ${now.toLocaleTimeString('id-ID')}\n`;
+  txt += `👤 Kasir: M DAUD S.M\n`;
+  txt += `━━━━━━━━━━━━━━━━━━━━\n`;
+  txt += `📦 *DAFTAR PRODUK:*\n`;
+  items.forEach(c=>{
+    txt += `• ${c.product.name}\n`;
+    txt += `  ${c.qty} ${c.product.unit} × ${fmt(c.product.price)} = ${fmt(c.product.price*c.qty)}\n`;
+  });
+  txt += `━━━━━━━━━━━━━━━━━━━━\n`;
+  txt += `💰 *TOTAL: ${fmt(total)}*\n`;
+  txt += `━━━━━━━━━━━━━━━━━━━━\n`;
+  txt += `🙏 Terima kasih telah berbelanja!\n`;
+  txt += `📞 Info: +6285697321423`;
+  return txt;
+}
+
+function sendWA(){
+  const txt = buildWAText();
+  const url = 'https://wa.me/6285697321423?text='+encodeURIComponent(txt);
+  window.open(url,'_blank');
+}
+
+function downloadReceipt(){
+  if(!lastOrderData) return;
+  const {cart:items, total, orderId, now} = lastOrderData;
+  let html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Struk ${orderId}</title>
+  <style>
+    body{font-family:Arial,sans-serif;max-width:380px;margin:0 auto;padding:20px;background:#f5f5f5;}
+    .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.1);}
+    .header{background:linear-gradient(135deg,#023E8A,#0077B6);color:#fff;padding:28px;text-align:center;}
+    .header h1{font-size:24px;margin:8px 0 4px;}
+    .header p{font-size:12px;opacity:0.8;}
+    .body{padding:24px;}
+    .info-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #eee;font-size:13px;}
+    .item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f0f0;}
+    .item-name{font-weight:600;font-size:14px;}
+    .item-qty{font-size:12px;color:#888;}
+    .totals{background:#f8f9fa;border-radius:10px;padding:16px;margin-top:16px;}
+    .total-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;}
+    .grand{font-size:18px;font-weight:700;border-top:2px solid #ddd;padding-top:12px;margin-top:8px;}
+    .grand span:last-child{color:#0077B6;}
+    .footer{text-align:center;padding:20px;color:#888;font-size:12px;}
+  </style></head><body>
+  <div class="card">
+    <div class="header">
+      <div style="font-size:40px">💧</div>
+      <h1>AQUA STORE</h1>
+      <p>Preseller Resmi · M DAUD S.M</p>
+      <p>#${orderId}</p>
+    </div>
+    <div class="body">
+      <div class="info-row"><span>Tanggal</span><span>${now.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}</span></div>
+      <div class="info-row"><span>Waktu</span><span>${now.toLocaleTimeString('id-ID')}</span></div>
+      <div class="info-row"><span>Kasir</span><span>M DAUD S.M</span></div>
+      <div style="margin-top:16px">`;
+  items.forEach(c=>{
+    html+=`<div class="item"><div><div class="item-name">${c.product.name}</div><div class="item-qty">${c.qty} ${c.product.unit} × ${fmt(c.product.price)}</div></div><div style="font-weight:600">${fmt(c.product.price*c.qty)}</div></div>`;
+  });
+  html+=`</div>
+      <div class="totals">
+        <div class="total-row"><span>Subtotal</span><span>${fmt(total)}</span></div>
+        <div class="total-row grand"><span>TOTAL</span><span>${fmt(total)}</span></div>
+      </div>
+    </div>
+    <div class="footer">🙏 Terima kasih telah berbelanja!<br>+6285697321423</div>
+  </div></body></html>`;
+  const blob = new Blob([html],{type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Struk-${orderId}.html`;
+  a.click();
+}
+
+// LOGO TAP SECRET ADMIN
+document.getElementById('logoTap').addEventListener('click',()=>{
+  logoTapCount++;
+  document.getElementById('logoBtn').classList.add('flash');
+  setTimeout(()=>document.getElementById('logoBtn').classList.remove('flash'),300);
+  if(logoTapTimer) clearTimeout(logoTapTimer);
+  if(logoTapCount>=5){
+    logoTapCount=0;
+    openAdmin();
+    return;
+  }
+  logoTapTimer = setTimeout(()=>{ logoTapCount=0; },2000);
+});
+
+function openAdmin(){
+  renderAdminList();
+  document.getElementById('adminOverlay').classList.add('open');
+  showToast('🔐 Mode Admin Aktif','success');
+}
+function closeAdmin(){ document.getElementById('adminOverlay').classList.remove('open'); }
+
+function switchTab(name, el){
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='add'){ resetForm(); }
+}
+
+function renderAdminList(){
+  document.getElementById('adminProductList').innerHTML = products.map((p,i)=>{
+    const s = stockStatus(p);
+    return `<div class="admin-product-item">
+      <img class="admin-product-img" src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=100'">
+      <div class="admin-product-info">
+        <div class="admin-product-name">${p.name}</div>
+        <div class="admin-product-meta">${p.brand.toUpperCase()} · ${fmt(p.price)}/${p.unit} · Stok: <span>${p.stock} ${p.unit}</span></div>
+        ${p.promo? `<div style="font-size:12px;color:var(--gold);margin-top:4px">🏷️ ${p.promo}</div>`:''}
+      </div>
+      <div class="admin-product-actions">
+        <button class="btn-admin btn-edit" onclick="editProduct(${i})">✏️ Edit</button>
+        <button class="btn-admin btn-del" onclick="deleteProduct(${i})">🗑 Hapus</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function editProduct(i){
+  const p = products[i];
+  document.getElementById('editIndex').value = i;
+  document.getElementById('fName').value = p.name;
+  document.getElementById('fBrand').value = p.brand;
+  document.getElementById('fPrice').value = p.price;
+  document.getElementById('fUnit').value = p.unit;
+  document.getElementById('fStock').value = p.stock;
+  document.getElementById('fMinStock').value = p.minStock;
+  document.getElementById('fImg').value = p.img;
+  document.getElementById('fPromo').value = p.promo||'';
+  document.getElementById('formTitle').textContent = '✏️ Edit Produk';
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.admin-tab')[1].classList.add('active');
+  document.getElementById('tab-add').classList.add('active');
+}
+
+function deleteProduct(i){
+  if(!confirm(`Hapus produk "${products[i].name}"?`)) return;
+  products.splice(i,1);
+  cart = cart.filter(c=>c.idx!==i).map(c=>({...c, idx: c.idx>i? c.idx-1 : c.idx}));
+  renderAdminList();
+  renderProducts();
+  updateCartUI();
+  showToast('🗑 Produk dihapus','success');
+}
+
+function saveProduct(){
+  const idx = parseInt(document.getElementById('editIndex').value);
+  const data = {
+    name: document.getElementById('fName').value.trim(),
+    brand: document.getElementById('fBrand').value,
+    price: parseInt(document.getElementById('fPrice').value)||0,
+    unit: document.getElementById('fUnit').value,
+    stock: parseInt(document.getElementById('fStock').value)||0,
+    minStock: parseInt(document.getElementById('fMinStock').value)||5,
+    img: document.getElementById('fImg').value.trim(),
+    promo: document.getElementById('fPromo').value.trim(),
+  };
+  if(!data.name||!data.price){ showToast('❌ Isi nama & harga!','error'); return; }
+  if(!data.img) data.img='https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=400';
+  if(idx>=0){ products[idx]=data; showToast('✅ Produk diperbarui','success'); }
+  else { products.push(data); showToast('✅ Produk ditambahkan','success'); }
+  resetForm();
+  renderAdminList();
+  renderProducts();
+  switchTab('products', document.querySelectorAll('.admin-tab')[0]);
+}
+
+function resetForm(){
+  document.getElementById('editIndex').value=-1;
+  document.getElementById('fName').value='';
+  document.getElementById('fPrice').value='';
+  document.getElementById('fStock').value='';
+  document.getElementById('fMinStock').value='';
+  document.getElementById('fImg').value='';
+  document.getElementById('fPromo').value='';
+  document.getElementById('formTitle').textContent='➕ Tambah Produk Baru';
+}
+
+let toastTimer;
+function showToast(msg, type='success'){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast '+type+' show';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// Init
+renderProducts();
+updateCartUI();
+</script>
+</body>
+</html>
