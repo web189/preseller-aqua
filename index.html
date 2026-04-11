@@ -210,13 +210,14 @@ header{
   font-size:13px;font-weight:700;color:var(--gold);
 }
 .flash-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:14px;
   background:rgba(0,0,0,0.32);
   backdrop-filter:blur(18px);
   border:1px solid rgba(255,120,0,0.25);
   border-top:none;
   border-radius:0 0 var(--rr2) var(--rr2);
-  padding:16px;gap:14px;
+  padding:16px;
 }
 .flash-empty{
   grid-column:1/-1;
@@ -719,7 +720,7 @@ footer b{color:var(--leaf)}
   100% {opacity:1;}
 }
 
-animation: flicker 1.8s infinite alternate;
+/* stray rule removed - applied properly via .dev-link selector below */
 </style>
 </head>
 <body>
@@ -738,7 +739,7 @@ animation: flicker 1.8s infinite alternate;
     <div class="logo-btn" id="logoBtn"> <img src="logo.png" alt="logo" style="width:26px;height:26px;object-fit:contain;">
 </div>
     <div>
-      <div class="brand-name">AQUA Store Depo Parung 2026</div>
+      <div class="brand-name">AQUA Store Depo Parung</div>
       <div class="brand-sub">M DAUD S.M · Preseller Resmi</div>
     </div>
   </div>
@@ -1103,8 +1104,12 @@ function addCart(idx){
   if(!p || p.stock === 0) return;
   const effPrice = (p.fsActive && p.fsPrice > 0) ? p.fsPrice : p.price;
   const ex = cart.find(c => c.idx === idx);
-  if(ex){ if(ex.qty < p.stock) ex.qty++; else { toast('⚠️ Stok tidak cukup'); return; } }
-  else cart.push({idx, qty:1, effPrice});
+  if(ex){
+    if(ex.qty < p.stock){ ex.qty++; }
+    else { toast('⚠️ Stok tidak cukup'); return; }
+  } else {
+    cart.push({idx, qty:1, effPrice});
+  }
   syncCart(); renderProducts(); renderFlash();
   toast(`✅ ${p.name} ditambahkan`);
 }
@@ -1112,9 +1117,15 @@ function addCartFS(idx){ addCart(idx); }
 function chQty(idx, d){
   const ex = cart.find(c => c.idx === idx);
   if(!ex) return;
-  ex.qty += d;
-  if(ex.qty <= 0) cart = cart.filter(c => c.idx !== idx);
-  else if(ex.qty > products[idx].stock) ex.qty = products[idx].stock;
+  const newQty = ex.qty + d;
+  if(newQty <= 0){
+    cart = cart.filter(c => c.idx !== idx);
+  } else if(newQty > products[idx].stock){
+    toast('⚠️ Stok tidak cukup');
+    return;
+  } else {
+    ex.qty = newQty;
+  }
   syncCart(); renderProducts(); renderFlash();
 }
 function remCart(idx){ cart = cart.filter(c => c.idx !== idx); syncCart(); renderProducts(); renderFlash(); }
@@ -1276,7 +1287,18 @@ function checkPin(){
 }
 
 /* ═══════════════════ ADMIN ═══════════════════ */
-function openAdmin(){ renderAdmin(); renderFlashAdmin(); document.getElementById('adminOv').classList.add('on'); toast('🔐 Mode Admin Aktif'); }
+function openAdmin(){
+  resetForm();
+  renderAdmin();
+  renderFlashAdmin();
+  document.getElementById('adminOv').classList.add('on');
+  // Always start on products tab
+  document.querySelectorAll('.a-tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.a-sec').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.a-tab')[0].classList.add('on');
+  document.getElementById('tab-prods').classList.add('on');
+  toast('🔐 Mode Admin Aktif');
+}
 function closeAdmin(){ document.getElementById('adminOv').classList.remove('on'); }
 
 function switchTab(name, el){
@@ -1284,7 +1306,8 @@ function switchTab(name, el){
   document.querySelectorAll('.a-sec').forEach(s => s.classList.remove('on'));
   el.classList.add('on');
   document.getElementById('tab-' + name).classList.add('on');
-  if(name === 'add') resetForm();
+  // Only reset form when clicking "Tambah/Edit" tab directly from tab bar (not from editProd)
+  if(name === 'add' && document.getElementById('eidx').value === '-1') resetForm();
   if(name === 'flash') renderFlashAdmin();
 }
 
@@ -1329,12 +1352,14 @@ function renderFlashAdmin(){
 
 function toggleFS(i){
   products[i].fsActive = false;
+  products[i].fsPrice = 0;
   renderFlashAdmin(); renderAdmin(); renderProducts(); renderFlash();
   toast('🔇 Flash Sale dinonaktifkan');
 }
 
 function editProd(i){
   const p = products[i];
+  // Set eidx BEFORE switching tab so switchTab guard sees it's in edit mode
   document.getElementById('eidx').value = i;
   document.getElementById('fName').value = p.name;
   document.getElementById('fBrand').value = p.brand;
@@ -1348,15 +1373,27 @@ function editProd(i){
   document.getElementById('fFsLabel').value = p.fsLabel || '';
   document.getElementById('fFsActive').checked = !!p.fsActive;
   document.getElementById('fhd').textContent = '✏️ Edit: ' + p.name;
-  document.querySelectorAll('.a-tab')[1].click();
+  // Switch to add tab - eidx is already set so form won't be reset
+  document.querySelectorAll('.a-tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.a-sec').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.a-tab')[1].classList.add('on');
+  document.getElementById('tab-add').classList.add('on');
 }
 
 function delProd(i){
   if(!confirm(`Hapus "${products[i].name}"?`)) return;
-  cart = cart.filter(c => c.idx !== i).map(c => ({...c, idx: c.idx > i ? c.idx - 1 : c.idx}));
+  // Re-map cart indices properly
+  cart = cart
+    .filter(c => c.idx !== i)
+    .map(c => ({...c, idx: c.idx > i ? c.idx - 1 : c.idx}));
   products.splice(i, 1);
   syncCart(); renderAdmin(); renderProducts(); renderFlash();
   toast('🗑 Produk dihapus');
+  // Go back to products tab
+  document.querySelectorAll('.a-tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.a-sec').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.a-tab')[0].classList.add('on');
+  document.getElementById('tab-prods').classList.add('on');
 }
 
 function saveProduct(){
@@ -1375,15 +1412,27 @@ function saveProduct(){
     fsActive: document.getElementById('fFsActive').checked,
   };
   if(!d.name || !d.price){ toast('❌ Isi nama & harga!'); return; }
+  // Validate: flash sale price must be lower than normal price
+  if(d.fsActive && d.fsPrice > 0 && d.fsPrice >= d.price){
+    toast('❌ Harga Flash Sale harus lebih rendah dari harga normal!'); return;
+  }
   if(i >= 0){ products[i] = d; toast('✅ Produk diperbarui'); }
   else { products.push(d); toast('✅ Produk ditambahkan'); }
-  resetForm(); renderAdmin(); renderProducts(); renderFlash();
-  document.querySelectorAll('.a-tab')[0].click();
+  resetForm();
+  renderAdmin(); renderProducts(); renderFlash();
+  // Switch back to products tab
+  document.querySelectorAll('.a-tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.a-sec').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.a-tab')[0].classList.add('on');
+  document.getElementById('tab-prods').classList.add('on');
 }
 
 function resetForm(){
-  ['fName','fPrice','fStock','fMinStock','fImg','fPromo','fFsPrice','fFsLabel'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('eidx').value = -1;
+  ['fName','fPrice','fStock','fMinStock','fImg','fPromo','fFsPrice','fFsLabel'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.value = '';
+  });
+  document.getElementById('eidx').value = '-1';
   document.getElementById('fBrand').value = 'aqua';
   document.getElementById('fUnit').value = 'pcs';
   document.getElementById('fFsActive').checked = false;
@@ -1393,15 +1442,17 @@ function resetForm(){
 /* ═══════════════════ FLASH TIMER ═══════════════════ */
 function updateTimer(){
   const now = new Date();
-  const end = new Date(now); end.setHours(23,59,59,0);
+  const end = new Date(now);
+  end.setHours(23, 59, 59, 999);
   let diff = Math.max(0, Math.floor((end - now) / 1000));
-  const h = String(Math.floor(diff/3600)).padStart(2,'0');
-  const m = String(Math.floor((diff%3600)/60)).padStart(2,'0');
-  const s = String(diff%60).padStart(2,'0');
+  const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+  const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+  const s = String(diff % 60).padStart(2, '0');
   const el = document.getElementById('flashTimer');
   if(el) el.textContent = `⏰ ${h}:${m}:${s}`;
 }
-setInterval(updateTimer, 1000); updateTimer();
+setInterval(updateTimer, 1000);
+updateTimer();
 
 /* ═══════════════════ TOAST ═══════════════════ */
 let toastTmr;
@@ -1413,9 +1464,33 @@ function toast(msg){
 }
 
 /* ═══════════════════ INIT ═══════════════════ */
+// Hide flash section initially - renderFlash will show/hide based on data
+document.getElementById('flashSection').style.display = 'none';
 renderProducts();
 renderFlash();
 syncCart();
 </script>
+
+<!-- FIREBASE - compat SDK for firebase.initializeApp syntax -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyB4LHdhX4iPHxUgaE1BXbpTjoDMOAcIIk4",
+  authDomain: "preseller-aqua.firebaseapp.com",
+  databaseURL: "https://preseller-aqua-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "preseller-aqua",
+  storageBucket: "preseller-aqua.firebasestorage.app",
+  messagingSenderId: "630633104440",
+  appId: "1:630633104440:web:2322e88855f4053864d2cd"
+};
+
+
+  const app = firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+</script>
+
+
 </body>
 </html>
