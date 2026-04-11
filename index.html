@@ -3,450 +3,949 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AQUA Preseller – M DAUD S.M</title>
+<title>AQUA Store – M DAUD S.M</title>
+
 <link rel="icon" href="favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --forest-dark:   #071A0E;
-  --forest-mid:    #0D2B17;
-  --forest-card:   rgba(7,26,14,0.78);
-  --river:         #2A9D8F;
-  --river-light:   #48CAE4;
-  --river-bright:  #90E0EF;
-  --moss:          #52B788;
-  --fern:          #40916C;
-  --leaf:          #95D5B2;
-  --glass:         rgba(255,255,255,0.06);
-  --glass-b:       rgba(255,255,255,0.13);
-  --text:          #E8F5EE;
-  --text-muted:    #8BBFA0;
-  --gold:          #E9C46A;
-  --danger:        #F4A261;
-  --danger-red:    #E76F51;
-  --success:       #52B788;
-  --font-display:  'Playfair Display', Georgia, serif;
-  --font-body:     'Plus Jakarta Sans', sans-serif;
-  --r-card: 22px;
-  --r-btn:  14px;
+:root{
+  --river:    #3DD6C8;
+  --river2:   #00B4D8;
+  --leaf:     #A8F0D0;
+  --moss:     #5CB885;
+  --fern:     #2D8653;
+  --gold:     #FFD166;
+  --amber:    #F4A020;
+  --danger:   #FF6B6B;
+  --white:    #FFFFFF;
+  --text:     #F0FBF5;
+  --text2:    rgba(240,251,245,0.72);
+  --text3:    rgba(240,251,245,0.45);
+
+  /* glass cards - extremely subtle so video shows through */
+  --gc:       rgba(0,0,0,0.28);
+  --gc2:      rgba(0,0,0,0.42);
+  --gc3:      rgba(0,0,0,0.55);
+  --gb:       rgba(255,255,255,0.12);
+  --gb2:      rgba(255,255,255,0.18);
+
+  --font-d:   'Cormorant Garamond', Georgia, serif;
+  --font-b:   'Outfit', sans-serif;
+  --rr:       20px;
+  --rr2:      28px;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:var(--font-body);background:var(--forest-dark);color:var(--text);min-height:100vh;overflow-x:hidden}
+body{
+  font-family:var(--font-b);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  background:#050f08;
+}
 
-/* VIDEO BG */
-#bg-video{position:fixed;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.video-overlay{
+/* ═══════════════════════════════
+   VIDEO — CLEAR, SHARP, HD
+═══════════════════════════════ */
+#bgv{
+  position:fixed;inset:0;z-index:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  pointer-events:none;
+}
+/* Minimal overlay — just enough for text legibility, video stays vivid */
+.veil{
   position:fixed;inset:0;z-index:1;pointer-events:none;
+  background: rgba(0,0,0,0.25);
+}
+/* Subtle vignette at very top & bottom only */
+.veil::before{
+  content:'';position:absolute;inset:0;
   background:
-    linear-gradient(to bottom,rgba(7,26,14,0.75) 0%,rgba(7,26,14,0.52) 35%,rgba(7,26,14,0.65) 75%,rgba(7,26,14,0.92) 100%),
-    radial-gradient(ellipse 130% 55% at 50% 0%,rgba(42,157,143,0.20) 0%,transparent 70%)
+    linear-gradient(to bottom,rgba(0,0,0,0.38) 0%,transparent 18%,transparent 80%,rgba(0,0,0,0.45) 100%);
 }
 #app{position:relative;z-index:2}
 
-/* HEADER */
+/* ═══════════════════════════════
+   HEADER
+═══════════════════════════════ */
 header{
-  position:sticky;top:0;z-index:100;height:68px;padding:0 24px;
+  position:sticky;top:0;z-index:200;
+  height:66px;padding:0 20px;
   display:flex;align-items:center;justify-content:space-between;
-  background:rgba(7,26,14,0.80);
-  backdrop-filter:blur(22px) saturate(1.5);
-  border-bottom:1px solid rgba(82,183,136,0.22)
+  background:rgba(0,0,0,0.30);
+  backdrop-filter:blur(28px) saturate(2);
+  -webkit-backdrop-filter:blur(28px) saturate(2);
+  border-bottom:1px solid rgba(255,255,255,0.10);
 }
-.logo-area{display:flex;align-items:center;gap:13px;cursor:pointer;user-select:none}
-.logo-drop{
-  width:46px;height:46px;
+.logo-wrap{display:flex;align-items:center;gap:11px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.logo-btn{
+  width:44px;height:44px;border-radius:13px;flex-shrink:0;
   background:linear-gradient(135deg,var(--fern),var(--river));
-  border-radius:14px;
-  display:flex;align-items:center;justify-content:center;font-size:22px;
-  box-shadow:0 4px 18px rgba(42,157,143,0.38);
-  transition:transform .15s,box-shadow .2s;flex-shrink:0
+  display:flex;align-items:center;justify-content:center;font-size:21px;
+  box-shadow:0 4px 20px rgba(61,214,200,0.35);
+  transition:transform .15s;
+  position:relative;overflow:hidden;
 }
-.logo-drop:active{transform:scale(.87)}
-.logo-drop.ripple{animation:ripple .42s ease}
-@keyframes ripple{0%{box-shadow:0 0 0 0 rgba(72,202,228,.6)}100%{box-shadow:0 0 0 18px rgba(72,202,228,0)}}
-.brand-name{font-family:var(--font-display);font-size:20px;line-height:1.1;color:var(--text)}
-.brand-sub{font-size:10px;color:var(--moss);letter-spacing:1.5px;text-transform:uppercase}
+.logo-btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background .15s}
+.logo-btn:active{transform:scale(.85)}
+.logo-btn.ping{animation:ping .5s ease}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,214,200,.7)}100%{box-shadow:0 0 0 20px rgba(61,214,200,0)}}
+.brand-name{font-family:var(--font-d);font-size:21px;font-weight:700;letter-spacing:.5px;color:#fff;line-height:1}
+.brand-sub{font-size:10px;color:var(--leaf);letter-spacing:1.8px;text-transform:uppercase;opacity:.9;margin-top:2px}
 
-.cart-btn{
-  position:relative;display:flex;align-items:center;gap:8px;
-  padding:10px 20px;
-  background:rgba(82,183,136,0.14);
-  border:1px solid rgba(82,183,136,0.30);
-  border-radius:var(--r-btn);
-  color:var(--text);font-family:var(--font-body);font-size:14px;font-weight:600;
-  cursor:pointer;transition:all .2s
+.h-right{display:flex;align-items:center;gap:10px}
+.cart-pill{
+  position:relative;display:flex;align-items:center;gap:7px;
+  padding:9px 18px;
+  background:rgba(255,255,255,0.10);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:100px;
+  color:#fff;font-family:var(--font-b);font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .22s;
+  backdrop-filter:blur(10px);
 }
-.cart-btn:hover{background:rgba(82,183,136,0.28);border-color:var(--moss);box-shadow:0 4px 20px rgba(82,183,136,0.22)}
-.cart-badge{
-  display:none;position:absolute;top:-8px;right:-8px;
-  width:20px;height:20px;
-  background:linear-gradient(135deg,var(--river),var(--river-light));
-  border-radius:50%;font-size:11px;font-weight:800;
+.cart-pill:hover{background:rgba(61,214,200,0.22);border-color:var(--river);box-shadow:0 0 24px rgba(61,214,200,0.25)}
+.cbadge{
+  display:none;position:absolute;top:-7px;right:-7px;
+  min-width:19px;height:19px;padding:0 4px;
+  background:linear-gradient(135deg,var(--amber),#FF6B35);
+  border-radius:100px;font-size:11px;font-weight:800;color:#fff;
   align-items:center;justify-content:center;
-  animation:popIn .3s ease
+  animation:pops .3s ease;border:2px solid rgba(0,0,0,0.3);
 }
-@keyframes popIn{0%{transform:scale(0)}65%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes pops{0%{transform:scale(0)}65%{transform:scale(1.35)}100%{transform:scale(1)}}
 
-/* HERO */
-.hero{text-align:center;padding:80px 20px 55px}
-.hero-tag{
-  display:inline-block;
-  background:rgba(82,183,136,0.14);
-  border:1px solid rgba(82,183,136,0.35);
-  border-radius:100px;padding:7px 20px;
-  font-size:11px;font-weight:700;color:var(--leaf);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:24px
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+.hero{
+  padding:90px 20px 60px;
+  text-align:center;
+  position:relative;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(0,0,0,0.30);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:100px;padding:7px 18px;
+  font-size:11px;font-weight:700;color:var(--leaf);
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:22px;
 }
 .hero h1{
-  font-family:var(--font-display);
-  font-size:clamp(42px,9vw,92px);line-height:1.08;margin-bottom:18px;
-  color:var(--text);text-shadow:0 4px 32px rgba(0,0,0,.55)
+  font-family:var(--font-d);
+  font-size:clamp(50px,10vw,108px);
+  font-weight:700;line-height:1.02;
+  color:#fff;
+  text-shadow:0 2px 40px rgba(0,0,0,0.55);
+  margin-bottom:18px;
 }
-.hero h1 em{font-style:normal;color:var(--river-bright)}
-.hero p{font-size:clamp(14px,2vw,17px);color:var(--text-muted);max-width:500px;margin:0 auto 40px;line-height:1.75}
-.hero-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
-.stat{text-align:center}
-.stat-num{font-family:var(--font-display);font-size:34px;color:var(--river-bright)}
-.stat-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1.5px}
+.hero h1 span{
+  color:transparent;
+  -webkit-text-stroke:1.5px rgba(255,255,255,0.85);
+}
+.hero-p{
+  font-size:clamp(14px,2.2vw,18px);
+  color:rgba(255,255,255,0.80);
+  max-width:520px;margin:0 auto 44px;
+  line-height:1.72;
+  text-shadow:0 1px 8px rgba(0,0,0,0.5);
+}
+.hero-stats{display:flex;gap:0;justify-content:center;flex-wrap:wrap}
+.stat-item{
+  padding:16px 28px;
+  border-right:1px solid rgba(255,255,255,0.12);
+  text-align:center;
+}
+.stat-item:last-child{border-right:none}
+.stat-n{font-family:var(--font-d);font-size:38px;font-weight:700;color:var(--river);line-height:1}
+.stat-l{font-size:11px;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1.5px;margin-top:3px}
 
-/* FILTER */
-.filter-section{padding:0 24px 28px}
-.filter-label{
-  font-size:11px;font-weight:700;color:var(--moss);letter-spacing:2px;text-transform:uppercase;
-  margin-bottom:14px;display:flex;align-items:center;gap:8px
+/* ═══════════════════════════════
+   FLASH SALE SECTION
+═══════════════════════════════ */
+.flash-section{padding:0 16px 40px}
+.flash-header{
+  display:flex;align-items:center;gap:14px;
+  background:linear-gradient(135deg,rgba(255,100,0,0.22),rgba(255,60,60,0.15));
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,120,0,0.35);
+  border-radius:var(--rr2) var(--rr2) 0 0;
+  padding:16px 22px;
+  position:relative;overflow:hidden;
 }
-.filter-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(82,183,136,.3),transparent)}
-.pills{display:flex;gap:10px;flex-wrap:wrap}
+.flash-header::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,200,0,0.06),transparent);
+  animation:shimmer 2.5s infinite;
+}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.flash-icon{font-size:28px;animation:bounce 1s infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.flash-title{font-family:var(--font-d);font-size:26px;font-weight:700;color:#fff}
+.flash-sub{font-size:13px;color:rgba(255,255,255,0.65);margin-top:1px}
+.flash-timer{
+  margin-left:auto;display:flex;align-items:center;gap:6px;
+  background:rgba(0,0,0,0.35);border-radius:10px;padding:8px 14px;
+  font-size:13px;font-weight:700;color:var(--gold);
+}
+.flash-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0;
+  background:rgba(0,0,0,0.32);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,120,0,0.25);
+  border-top:none;
+  border-radius:0 0 var(--rr2) var(--rr2);
+  padding:16px;gap:14px;
+}
+.flash-empty{
+  grid-column:1/-1;
+  text-align:center;padding:30px;
+  color:rgba(255,255,255,0.4);font-size:14px;
+}
+
+/* Flash Sale Card */
+.fcard{
+  background:rgba(0,0,0,0.25);
+  border:1px solid rgba(255,120,0,0.25);
+  border-radius:var(--rr);
+  overflow:hidden;
+  backdrop-filter:blur(12px);
+  transition:all .3s ease;
+  position:relative;
+}
+.fcard:hover{transform:translateY(-5px);border-color:rgba(255,180,0,0.5);box-shadow:0 16px 40px rgba(255,100,0,0.2)}
+.fcard-img{width:100%;aspect-ratio:1;object-fit:cover}
+.fcard-body{padding:12px}
+.fcard-badge{
+  position:absolute;top:10px;left:10px;
+  background:linear-gradient(135deg,#FF4500,#FF8C00);
+  border-radius:7px;padding:3px 9px;
+  font-size:10px;font-weight:800;color:#fff;letter-spacing:.5px;
+}
+.fcard-disc{
+  position:absolute;top:10px;right:10px;
+  background:rgba(0,0,0,0.55);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,180,0,0.4);
+  border-radius:7px;padding:3px 9px;
+  font-size:11px;font-weight:800;color:var(--gold);
+}
+.fcard-name{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fcard-orig{font-size:11px;color:rgba(255,255,255,0.4);text-decoration:line-through}
+.fcard-price{font-family:var(--font-d);font-size:22px;color:var(--gold);font-weight:700}
+.fcard-btn{
+  width:100%;margin-top:10px;padding:10px;
+  background:linear-gradient(135deg,#FF6B00,#FF4500);
+  border:none;border-radius:10px;
+  color:#fff;font-family:var(--font-b);font-size:13px;font-weight:700;
+  cursor:pointer;transition:all .2s;
+}
+.fcard-btn:hover{transform:scale(1.02);box-shadow:0 6px 20px rgba(255,100,0,0.4)}
+.fcard-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+
+/* ═══════════════════════════════
+   FILTER
+═══════════════════════════════ */
+.filter-wrap{padding:0 16px 24px}
+.filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filter-label{font-size:11px;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
 .pill{
-  padding:9px 22px;border-radius:100px;
-  border:1px solid rgba(82,183,136,.2);background:rgba(82,183,136,.08);
-  color:var(--text-muted);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s
+  padding:8px 20px;border-radius:100px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(0,0,0,0.22);
+  backdrop-filter:blur(10px);
+  color:rgba(255,255,255,0.65);font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .2s;
+  white-space:nowrap;
 }
-.pill:hover{border-color:var(--moss);color:var(--text)}
+.pill:hover{border-color:rgba(255,255,255,0.35);color:#fff}
 .pill.active{
-  background:linear-gradient(135deg,var(--fern),var(--river));
-  border-color:transparent;color:#fff;box-shadow:0 4px 18px rgba(64,145,108,.4)
+  background:rgba(61,214,200,0.2);
+  border-color:var(--river);
+  color:var(--river);
+  box-shadow:0 0 16px rgba(61,214,200,0.2);
 }
 
-/* PRODUCTS */
-.products-section{padding:0 20px 90px}
-.section-heading{
-  font-family:var(--font-display);font-size:clamp(26px,5vw,46px);margin-bottom:26px;
-  color:var(--text);display:flex;align-items:center;gap:14px
+/* ═══════════════════════════════
+   PRODUCTS SECTION
+═══════════════════════════════ */
+.prods-section{padding:0 16px 80px}
+.sec-title{
+  font-family:var(--font-d);
+  font-size:clamp(28px,5vw,48px);font-weight:700;
+  color:#fff;margin-bottom:22px;
+  display:flex;align-items:center;gap:14px;
 }
-.section-heading::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(82,183,136,.35),transparent)}
-.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:20px}
+.sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0.18),transparent)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:18px;
+}
 
-/* PRODUCT CARD */
-.product-card{
-  background:var(--forest-card);
-  border:1px solid rgba(82,183,136,.18);border-radius:var(--r-card);
+/* ═══════════════════════════════
+   PRODUCT CARD
+═══════════════════════════════ */
+.pcard{
+  background:var(--gc);
+  border:1px solid var(--gb);
+  border-radius:var(--rr2);
   overflow:hidden;display:flex;flex-direction:column;
-  backdrop-filter:blur(18px) saturate(1.3);
-  transition:transform .32s ease,box-shadow .32s ease,border-color .2s
+  backdrop-filter:blur(20px) saturate(1.6);
+  -webkit-backdrop-filter:blur(20px) saturate(1.6);
+  transition:transform .3s ease,box-shadow .3s ease,border-color .25s;
 }
-.product-card:hover{transform:translateY(-7px);border-color:rgba(72,202,228,.45);box-shadow:0 22px 60px rgba(0,0,0,.42),0 0 0 1px rgba(72,202,228,.15)}
-.card-img-wrap{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--forest-mid)}
-.card-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
-.product-card:hover .card-img-wrap img{transform:scale(1.08)}
-.card-img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(7,26,14,.72) 0%,transparent 55%)}
-.brand-tag{
+.pcard:hover{
+  transform:translateY(-8px);
+  border-color:rgba(61,214,200,0.4);
+  box-shadow:0 24px 60px rgba(0,0,0,0.45),0 0 0 1px rgba(61,214,200,0.12);
+}
+.pimg-wrap{position:relative;aspect-ratio:4/3;overflow:hidden;background:rgba(0,0,0,0.3)}
+.pimg-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.pcard:hover .pimg-wrap img{transform:scale(1.07)}
+.pimg-wrap::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 50%);
+}
+.ptag-brand{
   position:absolute;top:12px;left:12px;z-index:1;
-  background:rgba(7,26,14,.75);backdrop-filter:blur(8px);
-  border:1px solid rgba(82,183,136,.3);border-radius:8px;
-  padding:4px 11px;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--leaf)
+  background:rgba(0,0,0,0.55);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:8px;padding:4px 10px;
+  font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#fff;
 }
-.stock-tag{position:absolute;top:12px;right:12px;z-index:1;border-radius:8px;padding:4px 11px;font-size:10px;font-weight:700}
-.stock-ok {background:rgba(82,183,136,.18);color:var(--success);border:1px solid rgba(82,183,136,.35)}
-.stock-low{background:rgba(233,196,106,.15);color:var(--gold);border:1px solid rgba(233,196,106,.35)}
-.stock-out{background:rgba(231,111,81,.15);color:var(--danger-red);border:1px solid rgba(231,111,81,.35)}
-.card-body{padding:18px 18px 6px;flex:1;display:flex;flex-direction:column;gap:6px}
-.card-name{font-size:17px;font-weight:700;color:var(--text)}
-.card-promo{display:none;font-size:11px;color:var(--gold);background:rgba(233,196,106,.1);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:5px 10px}
-.card-promo.show{display:block}
-.card-price{font-family:var(--font-display);font-size:28px;color:var(--river-bright);letter-spacing:.5px}
-.card-unit{font-size:11px;color:var(--text-muted)}
-.card-footer{padding:14px 18px 18px;display:flex;gap:10px;align-items:center}
+.ptag-stock{
+  position:absolute;top:12px;right:12px;z-index:1;
+  border-radius:8px;padding:4px 10px;font-size:10px;font-weight:700;
+}
+.s-ok {background:rgba(61,214,200,0.18);color:#3DD6C8;border:1px solid rgba(61,214,200,0.35)}
+.s-low{background:rgba(255,209,102,0.18);color:var(--gold);border:1px solid rgba(255,209,102,0.35)}
+.s-out{background:rgba(255,107,107,0.18);color:var(--danger);border:1px solid rgba(255,107,107,0.35)}
+.pbody{padding:16px 16px 6px;flex:1;display:flex;flex-direction:column;gap:5px}
+.pname{font-size:16px;font-weight:700;color:#fff}
+.ppromo{
+  display:none;
+  font-size:11px;color:var(--gold);
+  background:rgba(255,209,102,0.1);
+  border-left:3px solid var(--gold);
+  border-radius:0 7px 7px 0;
+  padding:5px 10px;
+}
+.ppromo.on{display:block}
+.pprice{font-family:var(--font-d);font-size:30px;font-weight:700;color:var(--river);line-height:1.1}
+.punit{font-size:11px;color:var(--text3)}
+.pfoot{padding:12px 16px 16px;display:flex;gap:10px;align-items:center}
 .btn-add{
   flex:1;padding:13px;
-  background:linear-gradient(135deg,var(--fern),var(--river));
-  border:none;border-radius:var(--r-btn);color:#fff;
-  font-family:var(--font-body);font-size:14px;font-weight:700;
-  cursor:pointer;transition:all .2s;
+  background:linear-gradient(135deg,var(--fern),var(--river2));
+  border:none;border-radius:14px;
+  color:#fff;font-family:var(--font-b);font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .22s;
   display:flex;align-items:center;justify-content:center;gap:7px;
-  box-shadow:0 4px 16px rgba(64,145,108,.38)
+  box-shadow:0 4px 18px rgba(0,180,216,0.3);
 }
-.btn-add:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(64,145,108,.52)}
+.btn-add:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,180,216,0.45)}
 .btn-add:active{transform:scale(.97)}
-.btn-add:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
-.qty-ctrl{display:flex;align-items:center;gap:6px;background:rgba(82,183,136,.1);border:1px solid rgba(82,183,136,.25);border-radius:11px;padding:6px 12px;font-size:15px;font-weight:700}
-.qty-ctrl button{background:none;border:none;color:var(--river-bright);font-size:18px;line-height:1;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:7px;cursor:pointer;transition:background .15s}
-.qty-ctrl button:hover{background:rgba(72,202,228,.15)}
+.btn-add:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none}
+.qty-c{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.16);
+  border-radius:12px;padding:6px 12px;
+  font-size:15px;font-weight:700;
+}
+.qty-c button{
+  background:none;border:none;color:var(--river);font-size:19px;line-height:1;
+  width:26px;height:26px;display:flex;align-items:center;justify-content:center;
+  border-radius:7px;cursor:pointer;transition:background .15s;
+}
+.qty-c button:hover{background:rgba(61,214,200,0.15)}
 
-/* CART DRAWER */
-.cart-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
-.cart-overlay.open{opacity:1;pointer-events:all}
-.cart-drawer{position:fixed;top:0;right:-110%;z-index:201;width:min(430px,100vw);height:100dvh;background:rgba(7,26,14,.97);backdrop-filter:blur(24px) saturate(1.4);border-left:1px solid rgba(82,183,136,.22);display:flex;flex-direction:column;transition:right .42s cubic-bezier(.4,0,.2,1)}
-.cart-drawer.open{right:0}
-.cart-header{padding:22px 24px;border-bottom:1px solid rgba(82,183,136,.2);display:flex;align-items:center;justify-content:space-between}
-.cart-header h2{font-family:var(--font-display);font-size:22px}
-.btn-close{width:38px;height:38px;background:rgba(82,183,136,.1);border:1px solid rgba(82,183,136,.25);border-radius:10px;color:var(--text);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
-.btn-close:hover{background:rgba(231,111,81,.15);border-color:var(--danger-red);color:var(--danger-red)}
-.cart-items{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.cart-items::-webkit-scrollbar{width:3px}
-.cart-items::-webkit-scrollbar-thumb{background:rgba(82,183,136,.3);border-radius:3px}
-.cart-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--text-muted)}
-.cart-empty .ei{font-size:54px;opacity:.22}
-.cart-item{background:rgba(13,43,23,.72);border:1px solid rgba(82,183,136,.18);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}
-.ci-img{width:58px;height:58px;border-radius:10px;object-fit:cover;flex-shrink:0}
+/* ═══════════════════════════════
+   CART DRAWER
+═══════════════════════════════ */
+.cart-ov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-ov.on{opacity:1;pointer-events:all}
+.cart-drawer{
+  position:fixed;top:0;right:-110%;z-index:301;
+  width:min(420px,100vw);height:100dvh;
+  background:rgba(4,18,10,0.92);
+  backdrop-filter:blur(30px) saturate(1.8);
+  border-left:1px solid rgba(255,255,255,0.10);
+  display:flex;flex-direction:column;
+  transition:right .42s cubic-bezier(.4,0,.2,1);
+}
+.cart-drawer.on{right:0}
+.cdh{padding:20px 22px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between}
+.cdh h2{font-family:var(--font-d);font-size:24px;font-weight:700;color:#fff}
+.xbtn{
+  width:38px;height:38px;border-radius:10px;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+  color:#fff;font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+}
+.xbtn:hover{background:rgba(255,107,107,0.18);border-color:var(--danger);color:var(--danger)}
+.citems{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px}
+.citems::-webkit-scrollbar{width:3px}
+.citems::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:3px}
+.cempty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--text3)}
+.cempty .ei{font-size:52px;opacity:.22}
+.citem{
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.10);
+  border-radius:16px;padding:13px;display:flex;gap:11px;align-items:center;
+}
+.ci-img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0}
 .ci-info{flex:1;min-width:0}
-.ci-name{font-size:14px;font-weight:700;margin-bottom:2px}
-.ci-price{font-size:13px;color:var(--river-bright)}
-.ci-sub{font-size:11px;color:var(--text-muted)}
-.ci-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.qty-mini{display:flex;align-items:center;gap:7px}
-.qbtn{width:28px;height:28px;background:rgba(82,183,136,.12);border:1px solid rgba(82,183,136,.25);border-radius:8px;color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
-.qbtn:hover{background:rgba(72,202,228,.18);border-color:var(--river-light)}
-.qnum{font-weight:800;font-size:15px;min-width:22px;text-align:center}
-.ci-del{background:none;border:none;color:var(--danger-red);font-size:12px;cursor:pointer;opacity:.7}
-.ci-del:hover{opacity:1}
-.cart-footer{padding:18px 22px;border-top:1px solid rgba(82,183,136,.2)}
-.sum-row{display:flex;justify-content:space-between;font-size:14px;color:var(--text-muted);padding:4px 0}
-.sum-row.grand{font-size:19px;font-weight:800;color:var(--text);border-top:1px solid rgba(82,183,136,.2);margin-top:8px;padding-top:12px}
-.sum-row.grand span:last-child{color:var(--river-bright)}
-.btn-checkout{width:100%;margin-top:14px;padding:16px;background:linear-gradient(135deg,var(--fern),var(--river));border:none;border-radius:16px;color:#fff;font-family:var(--font-body);font-size:16px;font-weight:800;cursor:pointer;letter-spacing:.5px;box-shadow:0 6px 28px rgba(42,157,143,.45);transition:all .22s}
-.btn-checkout:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(42,157,143,.55)}
+.ci-name{font-size:14px;font-weight:700;color:#fff;margin-bottom:2px}
+.ci-price{font-size:13px;color:var(--river)}
+.ci-sub{font-size:11px;color:var(--text3)}
+.ci-right{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.qmini{display:flex;align-items:center;gap:7px}
+.qb{width:28px;height:28px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:8px;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.qb:hover{background:rgba(61,214,200,0.18);border-color:var(--river)}
+.qn{font-weight:800;font-size:15px;min-width:22px;text-align:center;color:#fff}
+.cdel{background:none;border:none;color:var(--danger);font-size:12px;cursor:pointer;opacity:.7}
+.cdel:hover{opacity:1}
+.cfoot{padding:16px 20px;border-top:1px solid rgba(255,255,255,0.08)}
+.srow{display:flex;justify-content:space-between;font-size:14px;color:var(--text2);padding:4px 0}
+.srow.grand{font-size:19px;font-weight:800;color:#fff;border-top:1px solid rgba(255,255,255,0.08);margin-top:8px;padding-top:12px}
+.srow.grand span:last-child{color:var(--river)}
+.btn-co{
+  width:100%;margin-top:13px;padding:16px;
+  background:linear-gradient(135deg,var(--fern),var(--river2));
+  border:none;border-radius:16px;
+  color:#fff;font-family:var(--font-b);font-size:16px;font-weight:800;
+  cursor:pointer;letter-spacing:.5px;
+  box-shadow:0 6px 28px rgba(0,180,216,0.35);transition:all .22s;
+}
+.btn-co:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,180,216,0.48)}
 
-/* RECEIPT MODAL */
-.modal-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
-.modal-overlay.open{display:flex}
-.receipt-box{background:rgba(10,30,18,.97);border:1px solid rgba(82,183,136,.28);border-radius:26px;width:100%;max-width:440px;max-height:92dvh;overflow-y:auto;animation:slideUp .38s ease}
-@keyframes slideUp{from{transform:translateY(36px);opacity:0}to{transform:translateY(0);opacity:1}}
-.r-head{background:linear-gradient(160deg,var(--forest-mid),var(--fern) 120%);border-radius:26px 26px 0 0;padding:34px 28px 24px;text-align:center;border-bottom:1px solid rgba(82,183,136,.3);position:relative;overflow:hidden}
-.r-head::before{content:'';position:absolute;top:-50px;left:50%;transform:translateX(-50%);width:220px;height:220px;background:radial-gradient(circle,rgba(72,202,228,.18) 0%,transparent 70%)}
-.r-icon{font-size:40px;position:relative;z-index:1}
-.r-store{font-family:var(--font-display);font-size:26px;letter-spacing:2px;margin-top:6px;position:relative;z-index:1}
-.r-sub{font-size:11px;color:rgba(255,255,255,.65);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
-.r-no{font-size:11px;color:rgba(255,255,255,.4);margin-top:8px}
-.r-body{padding:24px 26px}
-.r-info{margin-bottom:18px}
-.r-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed rgba(82,183,136,.12);font-size:13px}
-.r-row span:first-child{color:var(--text-muted)}
-.r-items{margin-bottom:18px}
-.r-item{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(82,183,136,.08)}
-.r-item-l .rn{font-size:14px;font-weight:700}
-.r-item-l .rq{font-size:12px;color:var(--text-muted)}
-.r-item-r{font-size:14px;font-weight:700;color:var(--river-bright)}
-.r-totals{background:rgba(13,43,23,.65);border-radius:14px;padding:16px;border:1px solid rgba(82,183,136,.15)}
-.r-trow{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:var(--text-muted)}
-.r-trow.g{font-size:20px;font-weight:800;color:var(--text);border-top:1px solid rgba(82,183,136,.2);margin-top:10px;padding-top:12px}
-.r-trow.g span:last-child{color:var(--river-bright);font-family:var(--font-display);font-size:24px}
-.r-thanks{text-align:center;padding:14px 20px;font-size:13px;color:var(--text-muted);line-height:1.6}
-.r-actions{padding:6px 26px 28px;display:flex;flex-direction:column;gap:10px}
-.btn-r{width:100%;padding:14px;border-radius:13px;font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s,box-shadow .18s}
-.btn-r:hover{transform:translateY(-2px)}
-.btn-r.wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 4px 20px rgba(37,211,102,.3)}
-.btn-r.dl{background:linear-gradient(135deg,var(--fern),var(--river));color:#fff;box-shadow:0 4px 20px rgba(64,145,108,.38)}
-.btn-r.cl{background:rgba(82,183,136,.1);border:1px solid rgba(82,183,136,.25);color:var(--text)}
+/* ═══════════════════════════════
+   PASSWORD MODAL
+═══════════════════════════════ */
+.pw-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(18px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.pw-overlay.on{display:flex}
+.pw-box{
+  background:rgba(4,18,10,0.92);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:26px;
+  padding:40px 36px;
+  width:100%;max-width:380px;
+  text-align:center;
+  animation:fadeUp .35s ease;
+}
+@keyframes fadeUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.pw-icon{font-size:44px;margin-bottom:14px}
+.pw-title{font-family:var(--font-d);font-size:28px;font-weight:700;color:#fff;margin-bottom:6px}
+.pw-sub{font-size:13px;color:var(--text3);margin-bottom:28px}
+.pw-dots{display:flex;justify-content:center;gap:10px;margin-bottom:24px}
+.pw-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  border:2px solid rgba(255,255,255,0.2);
+  transition:all .2s;
+}
+.pw-dot.filled{background:var(--river);border-color:var(--river);box-shadow:0 0 12px rgba(61,214,200,0.5)}
+.pw-dot.wrong{background:var(--danger);border-color:var(--danger)}
+.pw-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.pw-key{
+  padding:16px 10px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:14px;
+  color:#fff;font-size:20px;font-weight:700;font-family:var(--font-b);
+  cursor:pointer;transition:all .15s;
+}
+.pw-key:hover{background:rgba(61,214,200,0.18);border-color:var(--river)}
+.pw-key:active{transform:scale(.93)}
+.pw-key.del{color:var(--danger);font-size:16px}
+.pw-err{font-size:13px;color:var(--danger);margin-top:-8px;margin-bottom:10px;min-height:18px;animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pw-cancel{
+  background:none;border:1px solid rgba(255,255,255,0.12);
+  border-radius:12px;padding:10px 24px;
+  color:var(--text3);font-family:var(--font-b);font-size:14px;
+  cursor:pointer;transition:all .2s;
+}
+.pw-cancel:hover{border-color:rgba(255,255,255,0.25);color:#fff}
 
-/* ADMIN */
-.admin-overlay{position:fixed;inset:0;z-index:400;background:rgba(2,10,6,.95);backdrop-filter:blur(18px) saturate(1.3);display:none;flex-direction:column;overflow-y:auto}
-.admin-overlay.open{display:flex}
-.admin-wrap{max-width:920px;margin:0 auto;width:100%;padding:30px 20px 60px}
-.admin-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
-.admin-h{font-family:var(--font-display);font-size:34px;color:var(--text)}
-.admin-h span{color:var(--river-bright)}
-.a-tabs{display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap}
-.a-tab{padding:10px 24px;border-radius:100px;border:1px solid rgba(82,183,136,.22);background:rgba(82,183,136,.08);color:var(--text-muted);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
-.a-tab.active{background:linear-gradient(135deg,var(--fern),var(--river));border-color:transparent;color:#fff;box-shadow:0 4px 18px rgba(64,145,108,.4)}
-.a-section{display:none}
-.a-section.active{display:block}
-.a-prod-list{display:flex;flex-direction:column;gap:14px}
-.a-prod-item{background:rgba(13,43,23,.72);border:1px solid rgba(82,183,136,.2);border-radius:18px;padding:18px;display:flex;gap:16px;align-items:center}
-.a-img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex-shrink:0}
-.a-info{flex:1;min-width:0}
-.a-name{font-size:16px;font-weight:700;margin-bottom:4px}
-.a-meta{font-size:13px;color:var(--text-muted)}
-.a-meta b{color:var(--river-bright)}
-.a-promo{font-size:12px;color:var(--gold);margin-top:4px}
-.a-btns{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}
-.ab{padding:8px 16px;border-radius:9px;font-family:var(--font-body);font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;border:1px solid}
-.ab.edit{background:rgba(72,202,228,.1);color:var(--river-bright);border-color:rgba(72,202,228,.3)}
-.ab.del{background:rgba(231,111,81,.1);color:var(--danger-red);border-color:rgba(231,111,81,.3)}
+/* ═══════════════════════════════
+   RECEIPT MODAL
+═══════════════════════════════ */
+.moverlay{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,0.88);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+.moverlay.on{display:flex}
+.rbox{
+  background:rgba(4,18,10,0.96);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:26px;width:100%;max-width:430px;
+  max-height:92dvh;overflow-y:auto;
+  animation:fadeUp .36s ease;
+}
+.rhead{
+  background:linear-gradient(145deg,rgba(10,40,22,0.9),rgba(45,134,83,0.5));
+  border-radius:26px 26px 0 0;
+  padding:32px 26px 22px;text-align:center;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.rhead-icon{font-size:38px}
+.rhead-store{font-family:var(--font-d);font-size:26px;font-weight:700;color:#fff;margin-top:6px}
+.rhead-sub{font-size:11px;color:rgba(255,255,255,.6);letter-spacing:2px;text-transform:uppercase;margin-top:3px}
+.rhead-no{font-size:11px;color:rgba(255,255,255,.35);margin-top:7px}
+.rbody{padding:22px 24px}
+.rinfo{margin-bottom:16px}
+.rrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,0.07);font-size:13px}
+.rrow span:first-child{color:var(--text3)}
+.ritems{margin-bottom:16px}
+.ritem{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.ri-l .rn{font-size:14px;font-weight:700;color:#fff}
+.ri-l .rq{font-size:12px;color:var(--text3)}
+.ri-r{font-size:14px;font-weight:700;color:var(--river)}
+.rtots{background:rgba(255,255,255,0.05);border-radius:14px;padding:15px;border:1px solid rgba(255,255,255,0.07)}
+.rtrow{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:var(--text2)}
+.rtrow.g{font-size:20px;font-weight:800;color:#fff;border-top:1px solid rgba(255,255,255,0.1);margin-top:10px;padding-top:12px}
+.rtrow.g span:last-child{color:var(--river);font-family:var(--font-d);font-size:24px}
+.rthanks{text-align:center;padding:14px 20px;font-size:13px;color:var(--text3);line-height:1.6}
+.ract{padding:4px 24px 28px;display:flex;flex-direction:column;gap:10px}
+.rbtn{
+  width:100%;padding:14px;border-radius:13px;
+  font-family:var(--font-b);font-size:14px;font-weight:700;
+  cursor:pointer;border:none;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .18s;
+}
+.rbtn:hover{transform:translateY(-2px)}
+.rbtn.wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 4px 20px rgba(37,211,102,.28)}
+.rbtn.dl{background:linear-gradient(135deg,var(--fern),var(--river2));color:#fff}
+.rbtn.cl{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--text2)}
+
+/* ═══════════════════════════════
+   ADMIN PANEL
+═══════════════════════════════ */
+.admin-ov{position:fixed;inset:0;z-index:600;background:rgba(2,10,5,.96);backdrop-filter:blur(20px);display:none;flex-direction:column;overflow-y:auto}
+.admin-ov.on{display:flex}
+.admin-wrap{max-width:960px;margin:0 auto;width:100%;padding:28px 18px 60px}
+.atop{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.atitle{font-family:var(--font-d);font-size:36px;font-weight:700;color:#fff}
+.atitle span{color:var(--gold)}
+.a-tabs{display:flex;gap:9px;margin-bottom:24px;flex-wrap:wrap}
+.a-tab{
+  padding:9px 22px;border-radius:100px;
+  border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);
+  color:var(--text3);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.a-tab.on{background:linear-gradient(135deg,var(--fern),var(--river2));border-color:transparent;color:#fff;box-shadow:0 4px 18px rgba(0,180,216,0.3)}
+.a-sec{display:none}
+.a-sec.on{display:block}
+
+/* Admin product list */
+.aprods{display:flex;flex-direction:column;gap:13px}
+.aprod{
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.10);
+  border-radius:18px;padding:16px;
+  display:flex;gap:14px;align-items:center;
+}
+.aprod-img{width:68px;height:68px;border-radius:11px;object-fit:cover;flex-shrink:0}
+.aprod-info{flex:1;min-width:0}
+.aprod-name{font-size:16px;font-weight:700;color:#fff;margin-bottom:3px}
+.aprod-meta{font-size:13px;color:var(--text3)}
+.aprod-meta b{color:var(--river)}
+.aprod-promo{font-size:12px;color:var(--gold);margin-top:3px}
+.aprod-fs{font-size:12px;color:#FF6B35;margin-top:2px}
+.abtns{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.ab{
+  padding:8px 15px;border-radius:9px;
+  font-family:var(--font-b);font-size:12px;font-weight:700;
+  cursor:pointer;transition:all .2s;border:1px solid;
+}
+.ab.ed{background:rgba(61,214,200,0.1);color:var(--river);border-color:rgba(61,214,200,0.3)}
+.ab.rm{background:rgba(255,107,107,0.1);color:var(--danger);border-color:rgba(255,107,107,0.3)}
 .ab:hover{transform:scale(1.04)}
-.form-card{background:rgba(13,43,23,.68);border:1px solid rgba(82,183,136,.2);border-radius:22px;padding:28px;backdrop-filter:blur(12px)}
-.form-hd{font-family:var(--font-display);font-size:22px;color:var(--river-bright);margin-bottom:24px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* Form */
+.fcard{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.10);border-radius:22px;padding:26px;backdrop-filter:blur(12px)}
+.fhd{font-family:var(--font-d);font-size:24px;font-weight:700;color:var(--river);margin-bottom:22px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .fg{display:flex;flex-direction:column;gap:7px}
 .fg.full{grid-column:1/-1}
-.fg label{font-size:11px;font-weight:700;color:var(--moss);text-transform:uppercase;letter-spacing:1.5px}
-.fg input,.fg select,.fg textarea{background:rgba(7,26,14,.85);border:1px solid rgba(82,183,136,.22);border-radius:11px;padding:12px 15px;color:var(--text);font-family:var(--font-body);font-size:14px;outline:none;transition:border-color .2s}
+.fg label{font-size:10px;font-weight:700;color:var(--moss);text-transform:uppercase;letter-spacing:2px}
+.fg input,.fg select,.fg textarea{
+  background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.12);
+  border-radius:11px;padding:12px 14px;
+  color:#fff;font-family:var(--font-b);font-size:14px;
+  outline:none;transition:border-color .2s;
+}
 .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--river)}
-.fg select option{background:#0D2B17}
-.fg textarea{height:82px;resize:vertical}
-.btn-sub{margin-top:20px;width:100%;padding:15px;background:linear-gradient(135deg,var(--fern),var(--river));border:none;border-radius:14px;color:#fff;font-family:var(--font-body);font-size:15px;font-weight:800;cursor:pointer;transition:all .2s;box-shadow:0 6px 24px rgba(42,157,143,.4)}
-.btn-sub:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(42,157,143,.5)}
+.fg select option{background:#040F08}
+.fg textarea{height:78px;resize:vertical}
 
-/* TOAST */
-.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(90px);background:rgba(10,30,18,.96);border:1px solid rgba(82,183,136,.35);border-radius:100px;padding:13px 26px;font-size:14px;font-weight:600;z-index:999;display:flex;align-items:center;gap:9px;white-space:nowrap;box-shadow:0 10px 40px rgba(0,0,0,.55);transition:transform .38s cubic-bezier(.4,0,.2,1);backdrop-filter:blur(12px)}
+/* Flash sale toggle in form */
+.fs-toggle{display:flex;align-items:center;gap:12px;cursor:pointer}
+.fs-toggle input[type=checkbox]{width:18px;height:18px;accent-color:var(--amber)}
+.fs-toggle label{font-size:14px;color:#fff;cursor:pointer;font-weight:600}
+
+.btn-save{
+  margin-top:18px;width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--fern),var(--river2));
+  border:none;border-radius:14px;color:#fff;
+  font-family:var(--font-b);font-size:15px;font-weight:800;
+  cursor:pointer;transition:all .2s;
+  box-shadow:0 6px 24px rgba(0,180,216,0.35);
+}
+.btn-save:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,180,216,0.48)}
+
+/* Divider */
+.fdiv{
+  height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);
+  margin:22px 0;
+}
+
+/* ═══════════════════════════════
+   TOAST
+═══════════════════════════════ */
+.toast{
+  position:fixed;bottom:26px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:rgba(4,18,10,0.95);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:100px;padding:12px 24px;
+  font-size:14px;font-weight:600;color:#fff;
+  z-index:999;white-space:nowrap;
+  box-shadow:0 10px 40px rgba(0,0,0,0.5);
+  transition:transform .38s cubic-bezier(.4,0,.2,1);
+  backdrop-filter:blur(14px);
+}
 .toast.show{transform:translateX(-50%) translateY(0)}
 
 /* FOOTER */
-footer{text-align:center;padding:38px 20px;border-top:1px solid rgba(82,183,136,.15);color:var(--text-muted);font-size:13px}
-footer strong{color:var(--leaf)}
+footer{text-align:center;padding:36px 20px;border-top:1px solid rgba(255,255,255,0.07);color:rgba(255,255,255,0.4);font-size:13px}
+footer b{color:var(--leaf)}
 
-/* RESPONSIVE */
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:5px}
+
+/* ═══════════════════════════════
+   RESPONSIVE
+═══════════════════════════════ */
 @media(max-width:640px){
   header{padding:0 14px}
-  .hero{padding:60px 16px 42px}
-  .hero h1{font-size:40px}
-  .hero-stats{gap:24px}
-  .filter-section,.products-section{padding-left:14px;padding-right:14px}
-  .products-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-  .card-price{font-size:22px}
-  .card-name{font-size:14px}
-  .form-grid{grid-template-columns:1fr}
-  .a-prod-item{flex-wrap:wrap}
+  .hero{padding:66px 14px 48px}
+  .hero h1{font-size:46px}
+  .stat-item{padding:12px 18px}
+  .stat-n{font-size:30px}
+  .flash-section,.filter-wrap,.prods-section{padding-left:12px;padding-right:12px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+  .fgrid{grid-template-columns:1fr}
+  .flash-timer{display:none}
   .brand-name{font-size:17px}
+  .hero-stats{gap:0}
+  .flash-grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
 }
 @media(min-width:1200px){
-  .products-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(265px,1fr))}
+  .flash-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 }
+
+.logo-btn img {
+  filter: drop-shadow(0 0 6px rgba(61,214,200,0.6));
+}
+
+.dev-link {
+  color: #00f7ff;
+  font-weight: 700;
+  text-decoration: none;
+  position: relative;
+  
+  text-shadow:
+    0 0 5px #00f7ff,
+    0 0 10px #00f7ff,
+    0 0 20px #00f7ff,
+    0 0 40px #00f7ff;
+
+  animation: flicker 2.5s infinite;
+}
+
+/* efek hover lebih hidup */
+.dev-link:hover {
+  color: #ffffff;
+  text-shadow:
+    0 0 10px #00f7ff,
+    0 0 25px #00f7ff,
+    0 0 50px #00f7ff;
+}
+
+/* ANIMASI LAMPU RUSAK */
+@keyframes flicker {
+  0%   {opacity:1;}
+  5%   {opacity:0.4;}
+  10%  {opacity:1;}
+  15%  {opacity:0.2;}
+  20%  {opacity:1;}
+  25%  {opacity:0.3;}
+  30%  {opacity:1;}
+  40%  {opacity:0.5;}
+  50%  {opacity:1;}
+  60%  {opacity:0.3;}
+  70%  {opacity:1;}
+  80%  {opacity:0.6;}
+  90%  {opacity:1;}
+  100% {opacity:1;}
+}
+
+animation: flicker 1.8s infinite alternate;
 </style>
 </head>
 <body>
 
-<video id="bg-video" autoplay muted loop playsinline>
+<!-- VIDEO — BERSIH TANPA GRADASI HIJAU -->
+<video id="bgv" autoplay muted loop playsinline>
   <source src="video/bg.mp4" type="video/mp4">
 </video>
-<div class="video-overlay"></div>
+<div class="veil"></div>
 
 <div id="app">
 
+<!-- HEADER -->
 <header>
-  <div class="logo-area" id="logoArea">
-    <div class="logo-drop" id="logoDrop">💧</div>
+  <div class="logo-wrap" id="logoWrap">
+    <div class="logo-btn" id="logoBtn"> <img src="logo.png" alt="logo" style="width:26px;height:26px;object-fit:contain;">
+</div>
     <div>
-      <div class="brand-name">AQUA Store</div>
+      <div class="brand-name">AQUA Store Depo Parung</div>
       <div class="brand-sub">M DAUD S.M · Preseller Resmi</div>
     </div>
   </div>
-  <button class="cart-btn" onclick="openCart()">
-    🛒 Keranjang
-    <span class="cart-badge" id="cartBadge">0</span>
-  </button>
+  <div class="h-right">
+    <button class="cart-pill" onclick="openCart()">
+      🛒 <span id="cLabel">Keranjang</span>
+      <span class="cbadge" id="cbadge">0</span>
+    </button>
+  </div>
 </header>
 
+<!-- HERO -->
 <section class="hero">
-  <div class="hero-tag">🌿 Preseller Air Minum Premium 2026</div>
-  <h1>Air Segar,<br><em>Hidup Sehat</em></h1>
-  <p>Aqua, Vit & Mizone — seperti air sungai yang jernih dari alam. Pesan sekarang, harga preseller terbaik langsung ke tangan Anda!</p>
+  <div class="hero-badge">💧 Official AQUA Preseller 2026</div>
+  
+  <h1>Kebaikan <span>Bermula</span><br>Dari Air</h1>
+  
+  <p class="hero-p">
+    AQUA menghadirkan air mineral berkualitas dari sumber alami pegunungan,
+    menjaga kemurnian di setiap tetesnya untuk hidup yang lebih sehat dan berkualitas.
+  </p>
   <div class="hero-stats">
-    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Brand Terpercaya</div></div>
-    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Original</div></div>
-    <div class="stat"><div class="stat-num">Fast</div><div class="stat-label">Pengiriman</div></div>
+    <div class="stat-item"><div class="stat-n">3</div><div class="stat-l">Brand Terpercaya</div></div>
+    <div class="stat-item"><div class="stat-n">100%</div><div class="stat-l">Original</div></div>
+    <div class="stat-item"><div class="stat-n">Fast</div><div class="stat-l">Pengiriman</div></div>
+    <div class="stat-item"><div class="stat-n">Resmi</div><div class="stat-l">Preseller</div></div>
   </div>
 </section>
 
-<div class="filter-section">
-  <div class="filter-label">Filter Produk</div>
-  <div class="pills">
-    <div class="pill active" onclick="filterProds('all',this)">🌿 Semua</div>
-    <div class="pill" onclick="filterProds('aqua',this)">💧 AQUA</div>
-    <div class="pill" onclick="filterProds('vit',this)">🌾 VIT</div>
-    <div class="pill" onclick="filterProds('mizone',this)">⚡ MIZONE</div>
+<!-- FLASH SALE -->
+<div class="flash-section" id="flashSection">
+  <div class="flash-header">
+    <div class="flash-icon">⚡</div>
+    <div>
+      <div class="flash-title">FLASH SALE</div>
+      <div class="flash-sub">Penawaran terbatas — jangan sampai kehabisan!</div>
+    </div>
+    <div class="flash-timer" id="flashTimer">⏰ 23:59:59</div>
+  </div>
+  <div class="flash-grid" id="flashGrid">
+    <div class="flash-empty">Belum ada produk Flash Sale. Admin dapat mengaktifkan di panel admin.</div>
   </div>
 </div>
 
-<section class="products-section">
-  <div class="section-heading">Produk Unggulan</div>
-  <div class="products-grid" id="productGrid"></div>
+<!-- FILTER -->
+<div class="filter-wrap" style="padding-top:32px">
+  <div class="filter-row">
+    <span class="filter-label">Filter :</span>
+    <div class="pill active" onclick="filterProd('all',this)">🌿 Semua</div>
+    <div class="pill" onclick="filterProd('aqua',this)">💧 AQUA</div>
+    <div class="pill" onclick="filterProd('vit',this)">🌾 VIT</div>
+    <div class="pill" onclick="filterProd('mizone',this)">⚡ MIZONE</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="prods-section">
+  <div class="sec-title">Produk Kami</div>
+  <div class="grid" id="prodGrid"></div>
 </section>
 
 <footer>
-  <p>💧 <strong>AQUA Store</strong> — Preseller Resmi M DAUD S.M · 2026</p>
+  <p>💧 <b>AQUA Store</b> — Preseller Resmi M DAUD S.M · 2026</p>
   <p style="margin-top:6px">📞 +62 856-9732-1423 &nbsp;·&nbsp; Harga dapat berubah sewaktu-waktu</p>
+  <p>
+  <a href="https://www.instagram.com/benyoriki?igsh=cGZkOXpuN2JyYjAy" target="_blank" class="dev-link">
+    Website Developer Riki Hermawan S.Kom
+  </a>
+</p>
 </footer>
 </div>
 
-<!-- CART -->
-<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<!-- CART OVERLAY + DRAWER -->
+<div class="cart-ov" id="cartOv" onclick="closeCart()"></div>
 <div class="cart-drawer" id="cartDrawer">
-  <div class="cart-header">
+  <div class="cdh">
     <h2>🛒 Keranjang</h2>
-    <button class="btn-close" onclick="closeCart()">✕</button>
+    <button class="xbtn" onclick="closeCart()">✕</button>
   </div>
-  <div class="cart-items" id="cartItems">
-    <div class="cart-empty"><div class="ei">🛒</div><p>Keranjang kosong</p></div>
-  </div>
-  <div class="cart-footer" id="cartFooter" style="display:none">
-    <div class="sum-row"><span>Subtotal</span><span id="sumSub">Rp 0</span></div>
-    <div class="sum-row"><span>Jumlah</span><span id="sumCount">0 item</span></div>
-    <div class="sum-row grand"><span>Total</span><span id="sumTotal">Rp 0</span></div>
-    <button class="btn-checkout" onclick="doCheckout()">⚡ Checkout Sekarang</button>
+  <div class="citems" id="citems"></div>
+  <div class="cfoot" id="cfoot" style="display:none">
+    <div class="srow"><span>Subtotal</span><span id="sSub">Rp 0</span></div>
+    <div class="srow"><span>Jumlah</span><span id="sCnt">0 item</span></div>
+    <div class="srow grand"><span>Total</span><span id="sTotal">Rp 0</span></div>
+    <button class="btn-co" onclick="doCheckout()">⚡ Checkout Sekarang</button>
   </div>
 </div>
 
-<!-- RECEIPT -->
-<div class="modal-overlay" id="receiptModal">
-  <div class="receipt-box">
-    <div class="r-head">
-      <div class="r-icon">💧</div>
-      <div class="r-store">AQUA STORE</div>
-      <div class="r-sub">Preseller Resmi · M DAUD S.M</div>
-      <div class="r-no" id="rNo"></div>
+<!-- RECEIPT MODAL -->
+<div class="moverlay" id="receiptModal">
+  <div class="rbox">
+    <div class="rhead">
+      <div class="rhead-icon">💧</div>
+      <div class="rhead-store">AQUA STORE</div>
+      <div class="rhead-sub">Preseller Resmi · M DAUD S.M</div>
+      <div class="rhead-no" id="rNo"></div>
     </div>
-    <div class="r-body">
-      <div class="r-info">
-        <div class="r-row"><span>Tanggal</span><span id="rDate"></span></div>
-        <div class="r-row"><span>Waktu</span><span id="rTime"></span></div>
-        <div class="r-row"><span>Kasir</span><span>M DAUD S.M</span></div>
-        <div class="r-row"><span>Kontak</span><span>+6285697321423</span></div>
+    <div class="rbody">
+      <div class="rinfo">
+        <div class="rrow"><span>Tanggal</span><span id="rDate"></span></div>
+        <div class="rrow"><span>Waktu</span><span id="rTime"></span></div>
+        <div class="rrow"><span>Kasir</span><span>M DAUD S.M</span></div>
+        <div class="rrow"><span>Kontak</span><span>+6285697321423</span></div>
       </div>
-      <div class="r-items" id="rItems"></div>
-      <div class="r-totals">
-        <div class="r-trow"><span>Subtotal</span><span id="rSub"></span></div>
-        <div class="r-trow"><span>Diskon</span><span>—</span></div>
-        <div class="r-trow g"><span>Total</span><span id="rTotal"></span></div>
+      <div class="ritems" id="rItems"></div>
+      <div class="rtots">
+        <div class="rtrow"><span>Subtotal</span><span id="rSub"></span></div>
+        <div class="rtrow"><span>Diskon</span><span>—</span></div>
+        <div class="rtrow g"><span>Total</span><span id="rTotal"></span></div>
       </div>
     </div>
-    <div class="r-thanks">🌿 Terima kasih telah berbelanja!<br>Barang akan segera kami proses.</div>
-    <div class="r-actions">
-      <button class="btn-r wa" onclick="sendWA()">📱 Kirim ke WhatsApp</button>
-      <button class="btn-r dl" onclick="downloadReceipt()">⬇️ Download Struk</button>
-      <button class="btn-r cl" onclick="closeReceipt()">✕ Tutup</button>
+    <div class="rthanks">🌿 Terima kasih telah berbelanja!<br>Pesanan akan segera diproses.</div>
+    <div class="ract">
+      <button class="rbtn wa" onclick="sendWA()">📱 Kirim ke WhatsApp</button>
+      <button class="rbtn dl" onclick="downloadReceipt()">⬇️ Download Struk</button>
+      <button class="rbtn cl" onclick="closeReceipt()">✕ Tutup</button>
     </div>
   </div>
 </div>
 
-<!-- ADMIN -->
-<div class="admin-overlay" id="adminOverlay">
+<!-- PASSWORD MODAL -->
+<div class="pw-overlay" id="pwOverlay">
+  <div class="pw-box">
+    <div class="pw-icon">🔐</div>
+    <div class="pw-title">Mode Admin</div>
+    <div class="pw-sub">Masukkan PIN 4 digit untuk melanjutkan</div>
+    <div class="pw-dots" id="pwDots">
+      <div class="pw-dot" id="d0"></div>
+      <div class="pw-dot" id="d1"></div>
+      <div class="pw-dot" id="d2"></div>
+      <div class="pw-dot" id="d3"></div>
+    </div>
+    <div class="pw-err" id="pwErr"></div>
+    <div class="pw-keypad">
+      <button class="pw-key" onclick="pwKey('1')">1</button>
+      <button class="pw-key" onclick="pwKey('2')">2</button>
+      <button class="pw-key" onclick="pwKey('3')">3</button>
+      <button class="pw-key" onclick="pwKey('4')">4</button>
+      <button class="pw-key" onclick="pwKey('5')">5</button>
+      <button class="pw-key" onclick="pwKey('6')">6</button>
+      <button class="pw-key" onclick="pwKey('7')">7</button>
+      <button class="pw-key" onclick="pwKey('8')">8</button>
+      <button class="pw-key" onclick="pwKey('9')">9</button>
+      <button class="pw-key del" onclick="pwDel()">⌫</button>
+      <button class="pw-key" onclick="pwKey('0')">0</button>
+      <button class="pw-key del" onclick="closePw()">✕</button>
+    </div>
+    <button class="pw-cancel" onclick="closePw()">Batal</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-ov" id="adminOv">
   <div class="admin-wrap">
-    <div class="admin-top">
-      <div class="admin-h">⚙️ Admin <span>Panel</span></div>
-      <button class="btn-close" style="width:44px;height:44px;font-size:20px" onclick="closeAdmin()">✕</button>
+    <div class="atop">
+      <div class="atitle">⚙️ Admin <span>Panel</span></div>
+      <button class="xbtn" style="width:44px;height:44px;font-size:20px" onclick="closeAdmin()">✕</button>
     </div>
     <div class="a-tabs">
-      <div class="a-tab active" onclick="switchTab('products',this)">📦 Daftar Produk</div>
+      <div class="a-tab on" onclick="switchTab('prods',this)">📦 Produk</div>
       <div class="a-tab" onclick="switchTab('add',this)">➕ Tambah / Edit</div>
+      <div class="a-tab" onclick="switchTab('flash',this)">⚡ Flash Sale</div>
     </div>
-    <div class="a-section active" id="tab-products">
-      <div class="a-prod-list" id="adminList"></div>
+
+    <!-- TAB: Daftar Produk -->
+    <div class="a-sec on" id="tab-prods">
+      <div class="aprods" id="adminList"></div>
     </div>
-    <div class="a-section" id="tab-add">
-      <div class="form-card">
-        <div class="form-hd" id="formHd">➕ Tambah Produk Baru</div>
-        <input type="hidden" id="editIdx" value="-1">
-        <div class="form-grid">
+
+    <!-- TAB: Tambah/Edit Produk -->
+    <div class="a-sec" id="tab-add">
+      <div class="fcard">
+        <div class="fhd" id="fhd">➕ Tambah Produk Baru</div>
+        <input type="hidden" id="eidx" value="-1">
+        <div class="fgrid">
           <div class="fg"><label>Nama Produk</label><input type="text" id="fName" placeholder="Aqua 600ml"></div>
-          <div class="fg"><label>Brand</label><select id="fBrand"><option value="aqua">AQUA</option><option value="vit">VIT</option><option value="mizone">MIZONE</option></select></div>
-          <div class="fg"><label>Harga (Rp)</label><input type="number" id="fPrice" placeholder="3000"></div>
-          <div class="fg"><label>Satuan</label><select id="fUnit"><option value="pcs">PCS</option><option value="box">BOX</option></select></div>
+          <div class="fg"><label>Brand</label>
+            <select id="fBrand">
+              <option value="aqua">AQUA</option>
+              <option value="vit">VIT</option>
+              <option value="mizone">MIZONE</option>
+            </select>
+          </div>
+          <div class="fg"><label>Harga Normal (Rp)</label><input type="number" id="fPrice" placeholder="3000"></div>
+          <div class="fg"><label>Satuan</label>
+            <select id="fUnit">
+              <option value="pcs">PCS</option>
+              <option value="box">BOX</option>
+            </select>
+          </div>
           <div class="fg"><label>Stok</label><input type="number" id="fStock" placeholder="100"></div>
           <div class="fg"><label>Stok Minimum</label><input type="number" id="fMinStock" placeholder="10"></div>
           <div class="fg full"><label>URL Foto</label><input type="text" id="fImg" placeholder="https://..."></div>
-          <div class="fg full"><label>Info Promo</label><textarea id="fPromo" placeholder="Beli 1 Box gratis 1 PCS, dll..."></textarea></div>
+          <div class="fg full"><label>Info Promo / Keterangan</label><textarea id="fPromo" placeholder="Beli 1 Box gratis 1 PCS, promo spesial, dll..."></textarea></div>
         </div>
-        <button class="btn-sub" onclick="saveProduct()">💾 Simpan Produk</button>
+        <div class="fdiv"></div>
+        <!-- Flash Sale Options -->
+        <div style="background:rgba(255,107,0,0.07);border:1px solid rgba(255,107,0,0.2);border-radius:14px;padding:16px;margin-bottom:6px">
+          <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:14px">⚡ Pengaturan Flash Sale</div>
+          <div class="fgrid">
+            <div class="fg">
+              <label>Harga Flash Sale (Rp)</label>
+              <input type="number" id="fFsPrice" placeholder="2000 (0 = nonaktif)">
+            </div>
+            <div class="fg">
+              <label>Label Diskon</label>
+              <input type="text" id="fFsLabel" placeholder="Hemat 30%">
+            </div>
+            <div class="fg full">
+              <div class="fs-toggle">
+                <input type="checkbox" id="fFsActive">
+                <label for="fFsActive">Aktifkan Flash Sale untuk produk ini</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-save" onclick="saveProduct()">💾 Simpan Produk</button>
+      </div>
+    </div>
+
+    <!-- TAB: Flash Sale Management -->
+    <div class="a-sec" id="tab-flash">
+      <div class="fcard">
+        <div class="fhd">⚡ Kelola Flash Sale</div>
+        <p style="font-size:14px;color:var(--text3);margin-bottom:20px;line-height:1.6">Produk dengan Flash Sale aktif akan tampil di etalase Flash Sale di halaman utama. Atur harga & diskon di tab <b style="color:#fff">Tambah/Edit</b> lalu centang "Aktifkan Flash Sale".</p>
+        <div style="display:flex;flex-direction:column;gap:12px" id="flashAdminList"></div>
       </div>
     </div>
   </div>
@@ -455,247 +954,449 @@ footer strong{color:var(--leaf)}
 <div class="toast" id="toast"></div>
 
 <script>
-let products=[
-  {name:"Aqua 600ml",brand:"aqua",price:3000,unit:"pcs",stock:50,minStock:10,img:"https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=500",promo:""},
-  {name:"Aqua 1.5L",brand:"aqua",price:6000,unit:"pcs",stock:30,minStock:5,img:"https://images.unsplash.com/photo-1581091870627-3d7c3a2b7f06?w=500",promo:"Beli 6 diskon 5%!"},
-  {name:"Aqua 6L",brand:"aqua",price:18000,unit:"pcs",stock:20,minStock:3,img:"https://images.unsplash.com/photo-1523362628745-0c100150b504?w=500",promo:""},
-  {name:"Aqua Galon",brand:"aqua",price:22000,unit:"pcs",stock:8,minStock:5,img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=500",promo:"Termasuk galon kosong!"},
-  {name:"Vit 600ml",brand:"vit",price:2500,unit:"pcs",stock:80,minStock:15,img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500",promo:""},
-  {name:"Vit 1.5L",brand:"vit",price:5000,unit:"pcs",stock:40,minStock:8,img:"https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=500",promo:""},
-  {name:"Mizone Lychee",brand:"mizone",price:5000,unit:"pcs",stock:60,minStock:10,img:"https://images.unsplash.com/photo-1622480916113-cf3a63a1a4c9?w=500",promo:"⚡ Rasa favorit!"},
-  {name:"Mizone Orange",brand:"mizone",price:5000,unit:"pcs",stock:55,minStock:10,img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500",promo:""},
+/* ═══════════════════ DATA ═══════════════════ */
+const ADMIN_PIN = '6969'; // Ganti PIN di sini
+
+let products = [
+
+  // ================= AQUA =================
+  {name:"AQUA Cup 220ml", brand:"aqua", price:56000, unit:"box", stock:200, minStock:50, img:"https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSwixihgVU8JxPB5sh7uNBeXpGtWMfnUjHsoO9NtOredFqY6AhJkXohXJUS2hWCQA4zP1N2-Yw_m4vht1dwkRx-21td_dZU4nUO6DG2hEJf68J7HFzbWyzWz2wO-SkYW5KkIHb7OhmFMQ4&usqp=CAc", promo:"Dus tersedia", fsActive:false, fsPrice:0, fsLabel:""},
+  {name:"AQUA Botol 330ml", brand:"aqua", price:47000, unit:"box", stock:150, minStock:30, img:"https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRgPK0_XbTlhEkEdunnceP0KYFqMipxKe3riD60PdyWX6_sUWnJZUj5YxBIzEcB_36gm1SZq_qRvoA1hwNX8fef9qA8tWa7E1Ttu3vSVtDK86SOmcYe8TV1sfQZ2ceY7uIHiQFb0w&usqp=CAc", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
+  {name:"AQUA Botol 600ml", brand:"aqua", price:75000, unit:"box", stock:200, minStock:40, img:"data:image/jpeg;base64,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", promo:"Best Seller", fsActive:true, fsPrice:3000, fsLabel:"Promo"},
+  {name:"AQUA Botol 750ml", brand:"aqua", price:10700, unit:"box", stock:120, minStock:20, img:"https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSv4pFEXA-QOzpCCueG17dQcwXgQUFqHUHBqahsXqRf_ojyos1SQ9gOQi1GANJLg2HUTo32huHA7K-fFm_xFP6tzzsIG6o5EQ", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
+  {name:"AQUA Botol 1.5L", brand:"aqua", price:65000, unit:"box", stock:120, minStock:25, img:"https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTQ-TVpQq-ZbEaTnyfEz15dA8ivzuQk2TT_vtDIvGU5l00RRffVvqG5iWYnL3Qss3fFF9Lu-XUYwb9C1yyjlESYioB0icHaWZMdWEnI-s1VcNbn2wsUOVFfYw", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
+
+  // ================= VIT =================
+  {name:"VIT Cup 220ml", brand:"vit", price:30000, unit:"box", stock:0, minStock:50, img:"https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRXGPLM3-5cmfU14GXJXNsNWcv_buEfaSTJhYhCkxv_4IlvS49m2N453jhvGhbgYf_GR3IZACNOe-zZ0Ux0y2WaKnHT2DIrIcjGITqwMoVm", promo:"Murah", fsActive:false, fsPrice:0, fsLabel:""},
+  {name:"VIT Botol 330ml", brand:"vit", price:40000, unit:"box", stock:2, minStock:30, img:"https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT1iDausAdeIZfBReLXpskg8lPGETZrMgAXXAC-_KkRO67efdRcNnf546Pk7QYbg4Z5r2NmkDzz7PT-AsBgR_MG0N3CaA0dlfHacN4oiPBafHk2LjVmjPWs", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
+  {name:"VIT Botol 550ml", brand:"vit", price:45000, unit:"box", stock:200, minStock:40, img:"https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQONuT5dgr9PCNnBVryBmbveoBb2nRGuwRdp7Vey3VjPD8iapbOTewij7dqVvMPqpQCy6NU7_Sv1QfNaOsnbXMGoLl_cjrVAyS-xujEbhGRtx4wHhIESatNWg", promo:"Hemat", fsActive:true, fsPrice:2200, fsLabel:"Promo"},
+  {name:"VIT Botol 1.5L", brand:"vit", price:50000, unit:"box", stock:120, minStock:20, img:"https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTUF1dlqYfoY2ly8MouY98SDr-pzZla2o_sGj-ninHKHQ2MVo_MndEEGtPdPZRb-LWb-piJhiFKdYttallad3gcOlMvncnh7bCahjnv0OQ", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
+
+
+  // ================= MIZONE =================
+  {name:"Mizone Lychee Lemon 500ml", brand:"mizone", price:5500, unit:"pcs", stock:150, minStock:30, img:"https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQIgMx-u_DaGSazIuN9ove3i6JjczPmj1G-kzhdvJLe4swSHhGYBKAX7PrssJr6BAK5MQ86YY_KRPSVRSXtlNhQMZ--baVZmM8D5AMZ_9HZ6p-ixKnzItRU", promo:"Favorit", fsActive:false, fsPrice:0, fsLabel:""},
+  {name:"Mizone Orange Lime 500ml", brand:"mizone", price:5500, unit:"pcs", stock:150, minStock:30, img:"https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ2BPDGxvVSWFKv5dAsvwQIf36f6dLy_6FA9G4To59ay4PWNlAoHfXfF-4wPyuO_aTG94YblAl9mL5-_RoYuyf2Y9ygwRUuJAPELvc7HSiyJodL7422pV49mQ", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
+  {name:"Mizone Apple Guava 500ml", brand:"mizone", price:5500, unit:"pcs", stock:150, minStock:30, img:"https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT60bRkZSCXv9tG_48p84E3I0w3T5-YvMILhYm1xUWNyNkKHdd-XR452YGPD-4Hvqwx1Ou-dW0GBVbez3pt_JXSjSXEaKpJPY9JtNVDxIs2yTH14Ytlp9fp", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
+  {name:"Mizone Passion Fruit 500ml", brand:"mizone", price:5500, unit:"pcs", stock:150, minStock:30, img:"https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT60bRkZSCXv9tG_48p84E3I0w3T5-YvMILhYm1xUWNyNkKHdd-XR452YGPD-4Hvqwx1Ou-dW0GBVbez3pt_JXSjSXEaKpJPY9JtNVDxIs2yTH14Ytlp9fp", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
+
 ];
-let cart=[],lastOrder=null,currentFilter='all',tapCount=0,tapTimer=null;
-const fmt=n=>'Rp '+n.toLocaleString('id-ID');
-const uid=()=>'ORD-'+Date.now().toString(36).toUpperCase();
+
+let cart = [], lastOrder = null, curFilter = 'all';
+const fmt = n => 'Rp ' + n.toLocaleString('id-ID');
+const uid = () => 'ORD-' + Date.now().toString(36).toUpperCase();
+
 function stockInfo(p){
-  if(p.stock===0)return{cls:'stock-out',label:'Habis'};
-  if(p.stock<=p.minStock)return{cls:'stock-low',label:'Stok Tipis'};
-  return{cls:'stock-ok',label:'Tersedia'};
+  if(p.stock === 0)          return {cls:'s-out', label:'Habis'};
+  if(p.stock <= p.minStock)  return {cls:'s-low', label:'Stok Tipis'};
+  return {cls:'s-ok', label:'Tersedia'};
 }
+
+/* ═══════════════════ RENDER PRODUCTS ═══════════════════ */
 function renderProducts(){
-  const grid=document.getElementById('productGrid');
-  const list=currentFilter==='all'?products:products.filter(p=>p.brand===currentFilter);
-  grid.innerHTML=list.map(p=>{
-    const i=products.indexOf(p);
-    const s=stockInfo(p);
-    const c=cart.find(x=>x.idx===i);
-    const qty=c?c.qty:0;
-    return`<div class="product-card">
-      <div class="card-img-wrap">
+  const g = document.getElementById('prodGrid');
+  const list = curFilter === 'all' ? products : products.filter(p => p.brand === curFilter);
+  g.innerHTML = list.map(p => {
+    const i = products.indexOf(p);
+    const s = stockInfo(p);
+    const c = cart.find(x => x.idx === i);
+    const qty = c ? c.qty : 0;
+    return `<div class="pcard">
+      <div class="pimg-wrap">
         <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=500'">
-        <div class="brand-tag">${p.brand.toUpperCase()}</div>
-        <div class="stock-tag ${s.cls}">${s.label}</div>
+        <div class="ptag-brand">${p.brand.toUpperCase()}</div>
+        <div class="ptag-stock ${s.cls}">${s.label}</div>
       </div>
-      <div class="card-body">
-        <div class="card-name">${p.name}</div>
-        ${p.promo?`<div class="card-promo show">🏷️ ${p.promo}</div>`:''}
-        <div class="card-price">${fmt(p.price)}</div>
-        <div class="card-unit">per ${p.unit} &nbsp;·&nbsp; Stok: ${p.stock}</div>
+      <div class="pbody">
+        <div class="pname">${p.name}</div>
+        ${p.promo ? `<div class="ppromo on">🏷️ ${p.promo}</div>` : ''}
+        ${p.fsActive && p.fsPrice > 0
+          ? `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+               <div class="pprice">${fmt(p.fsPrice)}</div>
+               <span style="font-size:11px;color:rgba(255,255,255,.4);text-decoration:line-through">${fmt(p.price)}</span>
+               <span style="font-size:11px;background:rgba(255,107,0,.2);color:#FF8C00;border-radius:6px;padding:2px 7px;font-weight:700">⚡ ${p.fsLabel||'Flash Sale'}</span>
+             </div>`
+          : `<div class="pprice">${fmt(p.price)}</div>`
+        }
+        <div class="punit">per ${p.unit} &nbsp;·&nbsp; Stok: ${p.stock}</div>
       </div>
-      <div class="card-footer">
-        ${p.stock===0
-          ?`<button class="btn-add" disabled>Stok Habis</button>`
-          :qty===0
-            ?`<button class="btn-add" onclick="addCart(${i})">🛒 Tambah</button>`
-            :`<div class="qty-ctrl"><button onclick="chQty(${i},-1)">−</button><span>${qty}</span><button onclick="chQty(${i},1)">+</button></div>
-               <button class="btn-add" style="flex:none;padding:13px 16px" onclick="addCart(${i})">+</button>`}
+      <div class="pfoot">
+        ${p.stock === 0
+          ? `<button class="btn-add" disabled>Stok Habis</button>`
+          : qty === 0
+            ? `<button class="btn-add" onclick="addCart(${i})">🛒 Tambah</button>`
+            : `<div class="qty-c">
+                 <button onclick="chQty(${i},-1)">−</button>
+                 <span>${qty}</span>
+                 <button onclick="chQty(${i},1)">+</button>
+               </div>
+               <button class="btn-add" style="flex:none;padding:13px 15px" onclick="addCart(${i})">+</button>`
+        }
       </div>
     </div>`;
   }).join('');
 }
-function filterProds(f,el){
-  currentFilter=f;
-  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+
+function filterProd(f, el){
+  curFilter = f;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
   el.classList.add('active');
   renderProducts();
 }
-function addCart(idx){
-  const p=products[idx];if(!p||p.stock===0)return;
-  const ex=cart.find(c=>c.idx===idx);
-  if(ex){if(ex.qty<p.stock)ex.qty++;else{toast('⚠️ Stok tidak cukup');return;}}
-  else cart.push({idx,qty:1});
-  syncCart();renderProducts();toast(`✅ ${p.name} ditambahkan`);
-}
-function chQty(idx,d){
-  const ex=cart.find(c=>c.idx===idx);if(!ex)return;
-  ex.qty+=d;
-  if(ex.qty<=0)cart=cart.filter(c=>c.idx!==idx);
-  else if(ex.qty>products[idx].stock)ex.qty=products[idx].stock;
-  syncCart();renderProducts();
-}
-function remCart(idx){cart=cart.filter(c=>c.idx!==idx);syncCart();renderProducts();}
-function syncCart(){
-  const total=cart.reduce((s,c)=>s+products[c.idx].price*c.qty,0);
-  const count=cart.reduce((s,c)=>s+c.qty,0);
-  const badge=document.getElementById('cartBadge');
-  badge.textContent=count;badge.style.display=count>0?'flex':'none';
-  const ci=document.getElementById('cartItems');
-  const cf=document.getElementById('cartFooter');
-  if(!cart.length){
-    ci.innerHTML=`<div class="cart-empty"><div class="ei">🛒</div><p>Keranjang kosong</p><p style="font-size:13px;color:var(--text-muted);margin-top:6px">Tambah produk favoritmu!</p></div>`;
-    cf.style.display='none';return;
+
+/* ═══════════════════ FLASH SALE RENDER ═══════════════════ */
+function renderFlash(){
+  const fg = document.getElementById('flashGrid');
+  const fs = products.filter(p => p.fsActive && p.fsPrice > 0 && p.stock > 0);
+  if(!fs.length){
+    document.getElementById('flashSection').style.display = 'none';
+    return;
   }
-  cf.style.display='block';
-  ci.innerHTML=cart.map(c=>{
-    const p=products[c.idx];
-    return`<div class="cart-item">
-      <img class="ci-img" src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=100'">
-      <div class="ci-info">
-        <div class="ci-name">${p.name}</div>
-        <div class="ci-price">${fmt(p.price)} / ${p.unit}</div>
-        <div class="ci-sub">Sub: ${fmt(p.price*c.qty)}</div>
-      </div>
-      <div class="ci-right">
-        <div class="qty-mini">
-          <button class="qbtn" onclick="chQty(${c.idx},-1)">−</button>
-          <span class="qnum">${c.qty}</span>
-          <button class="qbtn" onclick="chQty(${c.idx},1)">+</button>
-        </div>
-        <button class="ci-del" onclick="remCart(${c.idx})">🗑 Hapus</button>
+  document.getElementById('flashSection').style.display = 'block';
+  fg.innerHTML = fs.map(p => {
+    const i = products.indexOf(p);
+    const disc = Math.round((1 - p.fsPrice/p.price)*100);
+    const c = cart.find(x => x.idx === i);
+    const qty = c ? c.qty : 0;
+    return `<div class="fcard">
+      <div class="fcard-badge">⚡ FLASH</div>
+      <div class="fcard-disc">-${disc}%</div>
+      <img class="fcard-img" src="${p.img}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=400'">
+      <div class="fcard-body">
+        <div class="fcard-name">${p.name}</div>
+        <div class="fcard-orig">${fmt(p.price)}</div>
+        <div class="fcard-price">${fmt(p.fsPrice)}</div>
+        ${qty === 0
+          ? `<button class="fcard-btn" onclick="addCartFS(${i})">🔥 Beli Sekarang</button>`
+          : `<div class="qty-c" style="margin-top:10px;justify-content:center">
+               <button onclick="chQty(${i},-1)">−</button>
+               <span>${qty}</span>
+               <button onclick="chQty(${i},1)">+</button>
+             </div>`
+        }
       </div>
     </div>`;
   }).join('');
-  document.getElementById('sumSub').textContent=fmt(total);
-  document.getElementById('sumCount').textContent=count+' item';
-  document.getElementById('sumTotal').textContent=fmt(total);
 }
-function openCart(){document.getElementById('cartOverlay').classList.add('open');document.getElementById('cartDrawer').classList.add('open');}
-function closeCart(){document.getElementById('cartOverlay').classList.remove('open');document.getElementById('cartDrawer').classList.remove('open');}
+
+/* ═══════════════════ CART LOGIC ═══════════════════ */
+function addCart(idx){
+  const p = products[idx];
+  if(!p || p.stock === 0) return;
+  const effPrice = (p.fsActive && p.fsPrice > 0) ? p.fsPrice : p.price;
+  const ex = cart.find(c => c.idx === idx);
+  if(ex){ if(ex.qty < p.stock) ex.qty++; else { toast('⚠️ Stok tidak cukup'); return; } }
+  else cart.push({idx, qty:1, effPrice});
+  syncCart(); renderProducts(); renderFlash();
+  toast(`✅ ${p.name} ditambahkan`);
+}
+function addCartFS(idx){ addCart(idx); }
+function chQty(idx, d){
+  const ex = cart.find(c => c.idx === idx);
+  if(!ex) return;
+  ex.qty += d;
+  if(ex.qty <= 0) cart = cart.filter(c => c.idx !== idx);
+  else if(ex.qty > products[idx].stock) ex.qty = products[idx].stock;
+  syncCart(); renderProducts(); renderFlash();
+}
+function remCart(idx){ cart = cart.filter(c => c.idx !== idx); syncCart(); renderProducts(); renderFlash(); }
+
+function syncCart(){
+  const total = cart.reduce((s,c) => s + c.effPrice * c.qty, 0);
+  const count = cart.reduce((s,c) => s + c.qty, 0);
+  const badge = document.getElementById('cbadge');
+  badge.textContent = count;
+  badge.style.display = count > 0 ? 'flex' : 'none';
+
+  const ci = document.getElementById('citems');
+  const cf = document.getElementById('cfoot');
+  if(!cart.length){
+    ci.innerHTML = `<div class="cempty"><div class="ei">🛒</div><p>Keranjang kosong</p><p style="font-size:13px;margin-top:6px;color:var(--text3)">Tambah produk favoritmu!</p></div>`;
+    cf.style.display = 'none'; return;
+  }
+  cf.style.display = 'block';
+  ci.innerHTML = cart.map(c => {
+    const p = products[c.idx];
+    return `<div class="citem">
+      <img class="ci-img" src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=100'">
+      <div class="ci-info">
+        <div class="ci-name">${p.name}${p.fsActive && p.fsPrice > 0 ? ' <span style="font-size:10px;color:#FF8C00">⚡FS</span>' : ''}</div>
+        <div class="ci-price">${fmt(c.effPrice)} / ${p.unit}</div>
+        <div class="ci-sub">Sub: ${fmt(c.effPrice * c.qty)}</div>
+      </div>
+      <div class="ci-right">
+        <div class="qmini">
+          <button class="qb" onclick="chQty(${c.idx},-1)">−</button>
+          <span class="qn">${c.qty}</span>
+          <button class="qb" onclick="chQty(${c.idx},1)">+</button>
+        </div>
+        <button class="cdel" onclick="remCart(${c.idx})">🗑 Hapus</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('sSub').textContent = fmt(total);
+  document.getElementById('sCnt').textContent = count + ' item';
+  document.getElementById('sTotal').textContent = fmt(total);
+}
+
+function openCart(){ document.getElementById('cartOv').classList.add('on'); document.getElementById('cartDrawer').classList.add('on'); }
+function closeCart(){ document.getElementById('cartOv').classList.remove('on'); document.getElementById('cartDrawer').classList.remove('on'); }
+
+/* ═══════════════════ CHECKOUT ═══════════════════ */
 function doCheckout(){
-  if(!cart.length){toast('❌ Keranjang kosong!');return;}
-  const now=new Date();
-  const total=cart.reduce((s,c)=>s+products[c.idx].price*c.qty,0);
-  const orderId=uid();
-  lastOrder={items:cart.map(c=>({...c,p:{...products[c.idx]}})),total,orderId,now};
-  cart.forEach(c=>{products[c.idx].stock-=c.qty;});
-  cart=[];syncCart();closeCart();renderProducts();
-  document.getElementById('rNo').textContent='#'+orderId;
-  document.getElementById('rDate').textContent=now.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
-  document.getElementById('rTime').textContent=now.toLocaleTimeString('id-ID');
-  document.getElementById('rSub').textContent=fmt(total);
-  document.getElementById('rTotal').textContent=fmt(total);
-  document.getElementById('rItems').innerHTML=lastOrder.items.map(c=>`
-    <div class="r-item">
-      <div class="r-item-l"><div class="rn">${c.p.name}</div><div class="rq">${c.qty} ${c.p.unit} × ${fmt(c.p.price)}</div></div>
-      <div class="r-item-r">${fmt(c.p.price*c.qty)}</div>
+  if(!cart.length){ toast('❌ Keranjang kosong!'); return; }
+  const now = new Date();
+  const total = cart.reduce((s,c) => s + c.effPrice * c.qty, 0);
+  const orderId = uid();
+  lastOrder = { items: cart.map(c => ({...c, p: {...products[c.idx]}})), total, orderId, now };
+  cart.forEach(c => { products[c.idx].stock -= c.qty; });
+  cart = []; syncCart(); closeCart(); renderProducts(); renderFlash();
+  document.getElementById('rNo').textContent = '#' + orderId;
+  document.getElementById('rDate').textContent = now.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('rTime').textContent = now.toLocaleTimeString('id-ID');
+  document.getElementById('rSub').textContent = fmt(total);
+  document.getElementById('rTotal').textContent = fmt(total);
+  document.getElementById('rItems').innerHTML = lastOrder.items.map(c => `
+    <div class="ritem">
+      <div class="ri-l">
+        <div class="rn">${c.p.name}${c.p.fsActive && c.p.fsPrice > 0 ? ' ⚡' : ''}</div>
+        <div class="rq">${c.qty} ${c.p.unit} × ${fmt(c.effPrice)}</div>
+      </div>
+      <div class="ri-r">${fmt(c.effPrice * c.qty)}</div>
     </div>`).join('');
-  document.getElementById('receiptModal').classList.add('open');
+  document.getElementById('receiptModal').classList.add('on');
 }
-function closeReceipt(){document.getElementById('receiptModal').classList.remove('open');}
+function closeReceipt(){ document.getElementById('receiptModal').classList.remove('on'); }
+
 function waText(){
-  if(!lastOrder)return'';
-  const{items,total,orderId,now}=lastOrder;
-  let t=`🧾 *STRUK BELANJA — AQUA STORE*\n━━━━━━━━━━━━━━━━━━━━\n`;
-  t+=`📋 No. Order: #${orderId}\n📅 ${now.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})} ${now.toLocaleTimeString('id-ID')}\n👤 Kasir: M DAUD S.M\n━━━━━━━━━━━━━━━━━━━━\n📦 *DAFTAR PRODUK:*\n`;
-  items.forEach(c=>{t+=`• ${c.p.name}\n  ${c.qty} ${c.p.unit} × ${fmt(c.p.price)} = *${fmt(c.p.price*c.qty)}*\n`;});
-  t+=`━━━━━━━━━━━━━━━━━━━━\n💰 *TOTAL: ${fmt(total)}*\n━━━━━━━━━━━━━━━━━━━━\n🌿 Terima kasih berbelanja!\n📞 +6285697321423`;
+  if(!lastOrder) return '';
+  const {items, total, orderId, now} = lastOrder;
+  let t = `🧾 *STRUK BELANJA — AQUA STORE*\n`;
+  t += `━━━━━━━━━━━━━━━━━━━━\n`;
+  t += `📋 No. Order: #${orderId}\n`;
+  t += `📅 ${now.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})} ${now.toLocaleTimeString('id-ID')}\n`;
+  t += `👤 Kasir: M DAUD S.M\n`;
+  t += `━━━━━━━━━━━━━━━━━━━━\n📦 *DAFTAR PRODUK:*\n`;
+  items.forEach(c => {
+    t += `• ${c.p.name}${c.p.fsActive && c.p.fsPrice > 0 ? ' ⚡FS' : ''}\n`;
+    t += `  ${c.qty} ${c.p.unit} × ${fmt(c.effPrice)} = *${fmt(c.effPrice * c.qty)}*\n`;
+  });
+  t += `━━━━━━━━━━━━━━━━━━━━\n💰 *TOTAL: ${fmt(total)}*\n`;
+  t += `━━━━━━━━━━━━━━━━━━━━\n🌿 Terima kasih berbelanja!\n📞 +6285697321423`;
   return t;
 }
-function sendWA(){window.open('https://wa.me/6285697321423?text='+encodeURIComponent(waText()),'_blank');}
+function sendWA(){ window.open('https://wa.me/6285697321423?text=' + encodeURIComponent(waText()), '_blank'); }
+
 function downloadReceipt(){
-  if(!lastOrder)return;
-  const{items,total,orderId,now}=lastOrder;
-  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Struk ${orderId}</title>
-  <style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f0f4f0;padding:20px;max-width:400px;margin:0 auto}.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,.12)}.hd{background:linear-gradient(135deg,#0D2B17,#40916C);color:#fff;padding:30px;text-align:center}.hd .ico{font-size:42px}.hd h1{font-size:22px;margin:8px 0 4px;font-family:Georgia,serif}.hd p{font-size:11px;opacity:.75;letter-spacing:1px}.bd{padding:22px}.irow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #e0e8e4;font-size:13px}.irow span:first-child{color:#888}.item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f5f2}.nm{font-weight:700;font-size:14px}.qq{font-size:12px;color:#888}.am{font-weight:700;color:#2A9D8F}.tots{background:#f0f9f5;border-radius:12px;padding:16px;margin-top:16px}.tr{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:#666}.gr{font-size:18px;font-weight:800;color:#0D2B17;border-top:2px solid #d0e8d8;padding-top:12px;margin-top:8px}.gr span:last-child{color:#2A9D8F}.ft{text-align:center;padding:18px;font-size:12px;color:#888;border-top:1px solid #f0f0f0}</style>
+  if(!lastOrder) return;
+  const {items, total, orderId, now} = lastOrder;
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Struk ${orderId}</title>
+  <style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f0f4f0;padding:20px;max-width:400px;margin:0 auto}.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,.12)}.hd{background:linear-gradient(135deg,#0a2214,#2D8653);color:#fff;padding:30px;text-align:center}.hd .ico{font-size:42px}.hd h1{font-size:22px;margin:8px 0 4px;font-family:Georgia,serif}.hd p{font-size:11px;opacity:.75;letter-spacing:1px}.bd{padding:22px}.irow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #e0e8e4;font-size:13px}.irow span:first-child{color:#888}.item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f5f2}.nm{font-weight:700;font-size:14px}.qq{font-size:12px;color:#888}.am{font-weight:700;color:#2A9D8F}.tots{background:#f0f9f5;border-radius:12px;padding:16px;margin-top:16px}.tr{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:#666}.gr{font-size:18px;font-weight:800;color:#0a2214;border-top:2px solid #d0e8d8;padding-top:12px;margin-top:8px}.gr span:last-child{color:#2A9D8F}.ft{text-align:center;padding:18px;font-size:12px;color:#888;border-top:1px solid #f0f0f0}</style>
   </head><body><div class="card"><div class="hd"><div class="ico">💧</div><h1>AQUA STORE</h1><p>Preseller Resmi · M DAUD S.M · #${orderId}</p></div>
   <div class="bd">
     <div class="irow"><span>Tanggal</span><span>${now.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}</span></div>
     <div class="irow"><span>Waktu</span><span>${now.toLocaleTimeString('id-ID')}</span></div>
     <div class="irow"><span>Kasir</span><span>M DAUD S.M</span></div>
     <div style="margin-top:16px">
-    ${items.map(c=>`<div class="item"><div><div class="nm">${c.p.name}</div><div class="qq">${c.qty} ${c.p.unit} × ${fmt(c.p.price)}</div></div><div class="am">${fmt(c.p.price*c.qty)}</div></div>`).join('')}
+    ${items.map(c=>`<div class="item"><div><div class="nm">${c.p.name}${c.p.fsActive && c.p.fsPrice>0?' ⚡':''}</div><div class="qq">${c.qty} ${c.p.unit} × ${fmt(c.effPrice)}</div></div><div class="am">${fmt(c.effPrice*c.qty)}</div></div>`).join('')}
     </div>
     <div class="tots"><div class="tr"><span>Subtotal</span><span>${fmt(total)}</span></div><div class="tr gr"><span>Total</span><span>${fmt(total)}</span></div></div>
   </div>
   <div class="ft">🌿 Terima kasih telah berbelanja!<br>+6285697321423</div></div></body></html>`;
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
-  a.download=`Struk-${orderId}.html`;a.click();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], {type:'text/html'}));
+  a.download = `Struk-${orderId}.html`;
+  a.click();
 }
-document.getElementById('logoArea').addEventListener('click',()=>{
+
+/* ═══════════════════ LOGO TAP → PASSWORD ═══════════════════ */
+let tapCount = 0, tapTimer = null;
+document.getElementById('logoWrap').addEventListener('click', () => {
   tapCount++;
-  document.getElementById('logoDrop').classList.add('ripple');
-  setTimeout(()=>document.getElementById('logoDrop').classList.remove('ripple'),420);
-  if(tapTimer)clearTimeout(tapTimer);
-  if(tapCount>=5){tapCount=0;openAdmin();return;}
-  tapTimer=setTimeout(()=>tapCount=0,2000);
+  document.getElementById('logoBtn').classList.add('ping');
+  setTimeout(() => document.getElementById('logoBtn').classList.remove('ping'), 500);
+  if(tapTimer) clearTimeout(tapTimer);
+  if(tapCount >= 5){ tapCount = 0; openPw(); return; }
+  tapTimer = setTimeout(() => tapCount = 0, 2000);
 });
-function openAdmin(){renderAdmin();document.getElementById('adminOverlay').classList.add('open');toast('🔐 Mode Admin Aktif');}
-function closeAdmin(){document.getElementById('adminOverlay').classList.remove('open');}
-function switchTab(name,el){
-  document.querySelectorAll('.a-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.a-section').forEach(s=>s.classList.remove('active'));
-  el.classList.add('active');document.getElementById('tab-'+name).classList.add('active');
-  if(name==='add')resetForm();
+
+/* ═══════════════════ PASSWORD ═══════════════════ */
+let pwInput = '';
+function openPw(){
+  pwInput = '';
+  updateDots();
+  document.getElementById('pwErr').textContent = '';
+  document.getElementById('pwOverlay').classList.add('on');
 }
+function closePw(){ document.getElementById('pwOverlay').classList.remove('on'); pwInput = ''; updateDots(); }
+function pwKey(k){
+  if(pwInput.length >= 4) return;
+  pwInput += k;
+  updateDots();
+  if(pwInput.length === 4){ setTimeout(checkPin, 200); }
+}
+function pwDel(){
+  pwInput = pwInput.slice(0, -1);
+  updateDots();
+}
+function updateDots(){
+  for(let i = 0; i < 4; i++){
+    const d = document.getElementById('d' + i);
+    d.classList.remove('filled','wrong');
+    if(i < pwInput.length) d.classList.add('filled');
+  }
+}
+function checkPin(){
+  if(pwInput === ADMIN_PIN){
+    closePw();
+    openAdmin();
+  } else {
+    for(let i = 0; i < 4; i++) document.getElementById('d'+i).classList.add('wrong');
+    document.getElementById('pwErr').textContent = '❌ PIN salah! Coba lagi.';
+    setTimeout(() => { pwInput = ''; updateDots(); document.getElementById('pwErr').textContent = ''; }, 1200);
+  }
+}
+
+/* ═══════════════════ ADMIN ═══════════════════ */
+function openAdmin(){ renderAdmin(); renderFlashAdmin(); document.getElementById('adminOv').classList.add('on'); toast('🔐 Mode Admin Aktif'); }
+function closeAdmin(){ document.getElementById('adminOv').classList.remove('on'); }
+
+function switchTab(name, el){
+  document.querySelectorAll('.a-tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.a-sec').forEach(s => s.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('tab-' + name).classList.add('on');
+  if(name === 'add') resetForm();
+  if(name === 'flash') renderFlashAdmin();
+}
+
 function renderAdmin(){
-  document.getElementById('adminList').innerHTML=products.map((p,i)=>`
-    <div class="a-prod-item">
-      <img class="a-img" src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=100'">
-      <div class="a-info">
-        <div class="a-name">${p.name}</div>
-        <div class="a-meta">${p.brand.toUpperCase()} · ${fmt(p.price)}/${p.unit} · Stok: <b>${p.stock}</b></div>
-        ${p.promo?`<div class="a-promo">🏷️ ${p.promo}</div>`:''}
+  document.getElementById('adminList').innerHTML = products.map((p,i) => `
+    <div class="aprod">
+      <img class="aprod-img" src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=100'">
+      <div class="aprod-info">
+        <div class="aprod-name">${p.name}</div>
+        <div class="aprod-meta">${p.brand.toUpperCase()} · ${fmt(p.price)}/${p.unit} · Stok: <b>${p.stock}</b></div>
+        ${p.promo ? `<div class="aprod-promo">🏷️ ${p.promo}</div>` : ''}
+        ${p.fsActive && p.fsPrice > 0 ? `<div class="aprod-fs">⚡ Flash Sale: ${fmt(p.fsPrice)} — ${p.fsLabel}</div>` : ''}
       </div>
-      <div class="a-btns">
-        <button class="ab edit" onclick="editProd(${i})">✏️ Edit</button>
-        <button class="ab del" onclick="delProd(${i})">🗑</button>
+      <div class="abtns">
+        <button class="ab ed" onclick="editProd(${i})">✏️ Edit</button>
+        <button class="ab rm" onclick="delProd(${i})">🗑</button>
       </div>
     </div>`).join('');
 }
+
+function renderFlashAdmin(){
+  const fal = document.getElementById('flashAdminList');
+  const fs = products.filter(p => p.fsActive && p.fsPrice > 0);
+  if(!fs.length){
+    fal.innerHTML = `<div style="text-align:center;padding:30px;color:var(--text3);font-size:14px">Belum ada Flash Sale aktif. Edit produk dan aktifkan Flash Sale.</div>`;
+    return;
+  }
+  fal.innerHTML = fs.map(p => {
+    const i = products.indexOf(p);
+    const disc = Math.round((1 - p.fsPrice/p.price)*100);
+    return `<div style="background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.2);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center">
+      <img style="width:60px;height:60px;border-radius:10px;object-fit:cover" src="${p.img}">
+      <div style="flex:1">
+        <div style="font-size:15px;font-weight:700;color:#fff">${p.name}</div>
+        <div style="font-size:13px;color:var(--text3)">Normal: ${fmt(p.price)} → Flash: <b style="color:var(--gold)">${fmt(p.fsPrice)}</b> (-${disc}%)</div>
+        <div style="font-size:12px;color:#FF8C00;margin-top:2px">⚡ ${p.fsLabel}</div>
+      </div>
+      <button class="ab rm" onclick="toggleFS(${i})">🔇 Nonaktif</button>
+    </div>`;
+  }).join('');
+}
+
+function toggleFS(i){
+  products[i].fsActive = false;
+  renderFlashAdmin(); renderAdmin(); renderProducts(); renderFlash();
+  toast('🔇 Flash Sale dinonaktifkan');
+}
+
 function editProd(i){
-  const p=products[i];
-  document.getElementById('editIdx').value=i;
-  document.getElementById('fName').value=p.name;
-  document.getElementById('fBrand').value=p.brand;
-  document.getElementById('fPrice').value=p.price;
-  document.getElementById('fUnit').value=p.unit;
-  document.getElementById('fStock').value=p.stock;
-  document.getElementById('fMinStock').value=p.minStock;
-  document.getElementById('fImg').value=p.img;
-  document.getElementById('fPromo').value=p.promo||'';
-  document.getElementById('formHd').textContent='✏️ Edit: '+p.name;
+  const p = products[i];
+  document.getElementById('eidx').value = i;
+  document.getElementById('fName').value = p.name;
+  document.getElementById('fBrand').value = p.brand;
+  document.getElementById('fPrice').value = p.price;
+  document.getElementById('fUnit').value = p.unit;
+  document.getElementById('fStock').value = p.stock;
+  document.getElementById('fMinStock').value = p.minStock;
+  document.getElementById('fImg').value = p.img;
+  document.getElementById('fPromo').value = p.promo || '';
+  document.getElementById('fFsPrice').value = p.fsPrice || '';
+  document.getElementById('fFsLabel').value = p.fsLabel || '';
+  document.getElementById('fFsActive').checked = !!p.fsActive;
+  document.getElementById('fhd').textContent = '✏️ Edit: ' + p.name;
   document.querySelectorAll('.a-tab')[1].click();
 }
+
 function delProd(i){
-  if(!confirm(`Hapus "${products[i].name}"?`))return;
-  cart=cart.filter(c=>c.idx!==i).map(c=>({...c,idx:c.idx>i?c.idx-1:c.idx}));
-  products.splice(i,1);syncCart();renderAdmin();renderProducts();toast('🗑 Produk dihapus');
+  if(!confirm(`Hapus "${products[i].name}"?`)) return;
+  cart = cart.filter(c => c.idx !== i).map(c => ({...c, idx: c.idx > i ? c.idx - 1 : c.idx}));
+  products.splice(i, 1);
+  syncCart(); renderAdmin(); renderProducts(); renderFlash();
+  toast('🗑 Produk dihapus');
 }
+
 function saveProduct(){
-  const i=parseInt(document.getElementById('editIdx').value);
-  const d={
-    name:document.getElementById('fName').value.trim(),
-    brand:document.getElementById('fBrand').value,
-    price:parseInt(document.getElementById('fPrice').value)||0,
-    unit:document.getElementById('fUnit').value,
-    stock:parseInt(document.getElementById('fStock').value)||0,
-    minStock:parseInt(document.getElementById('fMinStock').value)||5,
-    img:document.getElementById('fImg').value.trim()||'https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=500',
-    promo:document.getElementById('fPromo').value.trim(),
+  const i = parseInt(document.getElementById('eidx').value);
+  const d = {
+    name:     document.getElementById('fName').value.trim(),
+    brand:    document.getElementById('fBrand').value,
+    price:    parseInt(document.getElementById('fPrice').value) || 0,
+    unit:     document.getElementById('fUnit').value,
+    stock:    parseInt(document.getElementById('fStock').value) || 0,
+    minStock: parseInt(document.getElementById('fMinStock').value) || 5,
+    img:      document.getElementById('fImg').value.trim() || 'https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=500',
+    promo:    document.getElementById('fPromo').value.trim(),
+    fsPrice:  parseInt(document.getElementById('fFsPrice').value) || 0,
+    fsLabel:  document.getElementById('fFsLabel').value.trim(),
+    fsActive: document.getElementById('fFsActive').checked,
   };
-  if(!d.name||!d.price){toast('❌ Isi nama & harga!');return;}
-  if(i>=0){products[i]=d;toast('✅ Produk diperbarui');}
-  else{products.push(d);toast('✅ Produk ditambahkan');}
-  resetForm();renderAdmin();renderProducts();
+  if(!d.name || !d.price){ toast('❌ Isi nama & harga!'); return; }
+  if(i >= 0){ products[i] = d; toast('✅ Produk diperbarui'); }
+  else { products.push(d); toast('✅ Produk ditambahkan'); }
+  resetForm(); renderAdmin(); renderProducts(); renderFlash();
   document.querySelectorAll('.a-tab')[0].click();
 }
+
 function resetForm(){
-  ['fName','fPrice','fStock','fMinStock','fImg','fPromo'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('editIdx').value=-1;
-  document.getElementById('fBrand').value='aqua';
-  document.getElementById('fUnit').value='pcs';
-  document.getElementById('formHd').textContent='➕ Tambah Produk Baru';
+  ['fName','fPrice','fStock','fMinStock','fImg','fPromo','fFsPrice','fFsLabel'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('eidx').value = -1;
+  document.getElementById('fBrand').value = 'aqua';
+  document.getElementById('fUnit').value = 'pcs';
+  document.getElementById('fFsActive').checked = false;
+  document.getElementById('fhd').textContent = '➕ Tambah Produk Baru';
 }
+
+/* ═══════════════════ FLASH TIMER ═══════════════════ */
+function updateTimer(){
+  const now = new Date();
+  const end = new Date(now); end.setHours(23,59,59,0);
+  let diff = Math.max(0, Math.floor((end - now) / 1000));
+  const h = String(Math.floor(diff/3600)).padStart(2,'0');
+  const m = String(Math.floor((diff%3600)/60)).padStart(2,'0');
+  const s = String(diff%60).padStart(2,'0');
+  const el = document.getElementById('flashTimer');
+  if(el) el.textContent = `⏰ ${h}:${m}:${s}`;
+}
+setInterval(updateTimer, 1000); updateTimer();
+
+/* ═══════════════════ TOAST ═══════════════════ */
 let toastTmr;
 function toast(msg){
-  const el=document.getElementById('toast');
-  el.textContent=msg;el.classList.add('show');
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
   clearTimeout(toastTmr);
-  toastTmr=setTimeout(()=>el.classList.remove('show'),3000);
+  toastTmr = setTimeout(() => el.classList.remove('show'), 3000);
 }
-renderProducts();syncCart();
+
+/* ═══════════════════ INIT ═══════════════════ */
+renderProducts();
+renderFlash();
+syncCart();
 </script>
 </body>
 </html>
