@@ -25,8 +25,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TOKO AW JAYA – ABDUL HOIR</title>
 <link rel="icon" href="favicon.png">
-<meta name="description" content="TOKO AW JAYA – Pusat belanja serba ada, harga terbaik, produk original. Belanja cepat, mudah, dan terpercaya!">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ══ FIREBASE SDK (HARUS DI HEAD, sebelum script lain) ══ -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script>
+// ══ INISIALISASI FIREBASE — PALING AWAL ══
+const firebaseConfig = {
+  apiKey: "AIzaSyB4LHdhX4iPHxUgaE1BXbpTjoDMOAcIIk4",
+  authDomain: "preseller-aqua.firebaseapp.com",
+  databaseURL: "https://preseller-aqua-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "preseller-aqua",
+  storageBucket: "preseller-aqua.firebasestorage.app",
+  messagingSenderId: "630633104440",
+  appId: "1:630633104440:web:2322e88855f4053864d2cd"
+};
+const firebaseApp = firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+console.log('✅ Firebase initialized');
+</script>
+
 <style>
 :root{
   --river:#3DD6C8; --river2:#00B4D8; --leaf:#A8F0D0;
@@ -49,6 +68,16 @@ body{font-family:var(--font-b);color:var(--text);min-height:100vh;overflow-x:hid
 .veil::before{content:'';position:absolute;inset:0;
   background:linear-gradient(to bottom,rgba(0,0,0,0.45) 0%,transparent 15%,transparent 78%,rgba(0,0,0,0.50) 100%);}
 #app{position:relative;z-index:2;}
+
+/* ══ LOADING OVERLAY ══ */
+#loadingOverlay{position:fixed;inset:0;z-index:9999;background:rgba(0,8,4,0.92);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  transition:opacity .5s;}
+#loadingOverlay.hidden{opacity:0;pointer-events:none;}
+.spin{width:44px;height:44px;border:3px solid rgba(61,214,200,0.2);
+  border-top-color:var(--river);border-radius:50%;animation:spin 0.8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-txt{font-size:14px;color:var(--leaf);letter-spacing:1px}
 
 /* ══ HEADER ══ */
 header{position:sticky;top:0;z-index:200;height:66px;padding:0 20px;
@@ -398,6 +427,16 @@ footer b{color:var(--leaf)}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(61,214,200,0.25);border-radius:5px}
 
+/* SOCIAL MEDIA BUTTON */
+.social-wrap{display:flex;justify-content:center;gap:14px;padding:30px 20px;flex-wrap:wrap;}
+.social-btn{padding:12px 26px;border-radius:100px;font-size:14px;font-weight:700;text-decoration:none;color:#fff;
+  display:flex;align-items:center;gap:8px;backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.15);transition:all .25s ease;box-shadow:0 6px 25px rgba(0,0,0,0.4);}
+.social-btn.tiktok{background:linear-gradient(135deg,#000000,#1a1a1a);border:1px solid rgba(255,255,255,0.2);}
+.social-btn.tiktok:hover{background:linear-gradient(135deg,#00f2ea,#ff0050);box-shadow:0 0 20px rgba(255,0,80,0.6);transform:translateY(-3px);}
+.social-btn.email{background:linear-gradient(135deg,#00B4D8,#3DD6C8);}
+.social-btn.email:hover{box-shadow:0 0 20px rgba(61,214,200,0.6);transform:translateY(-3px);}
+
 /* ══ RESPONSIVE ══ */
 @media(max-width:640px){
   header{padding:0 14px}
@@ -418,54 +457,15 @@ footer b{color:var(--leaf)}
   .grid{grid-template-columns:repeat(auto-fill,minmax(265px,1fr))}
   .flash-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 }
-
-/* SOCIAL MEDIA BUTTON */
-.social-wrap{
-  display:flex;
-  justify-content:center;
-  gap:14px;
-  padding:30px 20px;
-  flex-wrap:wrap;
-}
-
-.social-btn{
-  padding:12px 26px;
-  border-radius:100px;
-  font-size:14px;
-  font-weight:700;
-  text-decoration:none;
-  color:#fff;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,0.15);
-  transition:all .25s ease;
-  box-shadow:0 6px 25px rgba(0,0,0,0.4);
-}
-
-/* TikTok Style */
-.social-btn.tiktok{
-  background:linear-gradient(135deg,#000000,#1a1a1a);
-  border:1px solid rgba(255,255,255,0.2);
-}
-.social-btn.tiktok:hover{
-  background:linear-gradient(135deg,#00f2ea,#ff0050);
-  box-shadow:0 0 20px rgba(255,0,80,0.6);
-  transform:translateY(-3px);
-}
-
-/* Email Style */
-.social-btn.email{
-  background:linear-gradient(135deg,#00B4D8,#3DD6C8);
-}
-.social-btn.email:hover{
-  box-shadow:0 0 20px rgba(61,214,200,0.6);
-  transform:translateY(-3px);
-}
 </style>
 </head>
 <body>
+
+<!-- LOADING OVERLAY -->
+<div id="loadingOverlay">
+  <div class="spin"></div>
+  <div class="load-txt">Memuat data produk...</div>
+</div>
 
 <!-- VIDEO BG -->
 <video id="bgv" autoplay muted loop playsinline>
@@ -554,11 +554,9 @@ footer b{color:var(--leaf)}
 
 <!-- SOCIAL MEDIA -->
 <div class="social-wrap">
-
   <a href="https://www.tiktok.com/@benyoriki" target="_blank" class="social-btn tiktok">
     🎵 TikTok
   </a>
-
   <a href="mailto:Awingrasyid185@gmail.com" class="social-btn email">
     ✉️ Email
   </a>
@@ -615,7 +613,6 @@ footer b{color:var(--leaf)}
     <div class="rthanks">🌟 Terima kasih sudah berbelanja di Toko AW Jaya!<br>Pesanan akan segera diproses dengan sepenuh hati. ❤️</div>
     <div class="ract">
       <button class="rbtn wa" onclick="sendWA()">📱 WhatsApp</button>
-      
       <button class="rbtn dl" onclick="downloadReceipt()">⬇️ Download</button>
       <button class="rbtn cl" onclick="closeReceipt()">✕ Tutup</button>
     </div>
@@ -770,41 +767,37 @@ footer b{color:var(--leaf)}
 <div class="toast" id="toast"></div>
 
 <script>
-/* ══════════════════════════ DATA & CONFIG ══════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   DATA & STATE
+══════════════════════════════════════════════════════════════ */
 const ADMIN_PIN = '6969';
 
-let products = [
-  // AQUA
-  {name:"AQUA Cup 220ml", brand:"aqua", price:56000, unit:"box", stock:200, minStock:50, img:"https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSwixihgVU8JxPB5sh7uNBeXpGtWMfnUjHsoO9NtOredFqY6AhJkXohXJUS2hWCQA4zP1N2-Yw_m4vht1dwkRx-21td_dZU4nUO6DG2hEJf68J7HFzbWyzWz2wO-SkYW5KkIHb7OhmFMQ4&usqp=CAc", promo:"Dus tersedia", fsActive:false, fsPrice:0, fsLabel:""},
-  {name:"AQUA Botol 330ml", brand:"aqua", price:47000, unit:"box", stock:150, minStock:30, img:"https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRgPK0_XbTlhEkEdunnceP0KYFqMipxKe3riD60PdyWX6_sUWnJZUj5YxBIzEcB_36gm1SZq_qRvoA1hwNX8fef9qA8tWa7E1Ttu3vSVtDK86SOmcYe8TV1sfQZ2ceY7uIHiQFb0w&usqp=CAc", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
-  {name:"AQUA Botol 600ml", brand:"aqua", price:75000, unit:"box", stock:200, minStock:40, img:"https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400", promo:"Best Seller", fsActive:true, fsPrice:68000, fsLabel:"Promo"},
-  {name:"AQUA Botol 750ml", brand:"aqua", price:10700, unit:"box", stock:120, minStock:20, img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
-  {name:"AQUA Botol 1.5L",  brand:"aqua", price:65000, unit:"box", stock:120, minStock:25, img:"https://images.unsplash.com/photo-1629386503627-b826b34c0476?w=400", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
-  // VIT
-  {name:"VIT Cup 220ml",   brand:"vit", price:30000, unit:"box", stock:0,   minStock:50, img:"https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=400", promo:"Murah", fsActive:false, fsPrice:0, fsLabel:""},
-  {name:"VIT Botol 330ml", brand:"vit", price:40000, unit:"box", stock:2,   minStock:30, img:"https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=400", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
-  {name:"VIT Botol 550ml", brand:"vit", price:45000, unit:"box", stock:200, minStock:40, img:"https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=400", promo:"Hemat", fsActive:true, fsPrice:40000, fsLabel:"Promo"},
-  {name:"VIT Botol 1.5L",  brand:"vit", price:50000, unit:"box", stock:120, minStock:20, img:"https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=400", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
-  // MIZONE
+// Produk default — hanya dipakai jika Firebase kosong (pertama kali)
+const DEFAULT_PRODUCTS = [
+  {name:"AQUA Cup 220ml",     brand:"aqua",   price:56000, unit:"box", stock:200, minStock:50, img:"https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSwixihgVU8JxPB5sh7uNBeXpGtWMfnUjHsoO9NtOredFqY6AhJkXohXJUS2hWCQA4zP1N2-Yw_m4vht1dwkRx-21td_dZU4nUO6DG2hEJf68J7HFzbWyzWz2wO-SkYW5KkIHb7OhmFMQ4&usqp=CAc", promo:"Dus tersedia", fsActive:false, fsPrice:0, fsLabel:""},
+  {name:"AQUA Botol 330ml",   brand:"aqua",   price:47000, unit:"box", stock:150, minStock:30, img:"https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRgPK0_XbTlhEkEdunnceP0KYFqMipxKe3riD60PdyWX6_sUWnJZUj5YxBIzEcB_36gm1SZq_qRvoA1hwNX8fef9qA8tWa7E1Ttu3vSVtDK86SOmcYe8TV1sfQZ2ceY7uIHiQFb0w&usqp=CAc", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
+  {name:"AQUA Botol 600ml",   brand:"aqua",   price:75000, unit:"box", stock:200, minStock:40, img:"https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400", promo:"Best Seller", fsActive:true, fsPrice:68000, fsLabel:"Promo"},
+  {name:"AQUA Botol 750ml",   brand:"aqua",   price:10700, unit:"box", stock:120, minStock:20, img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
+  {name:"AQUA Botol 1.5L",    brand:"aqua",   price:65000, unit:"box", stock:120, minStock:25, img:"https://images.unsplash.com/photo-1629386503627-b826b34c0476?w=400", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
+  {name:"VIT Cup 220ml",      brand:"vit",    price:30000, unit:"box", stock:0,   minStock:50, img:"https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=400", promo:"Murah", fsActive:false, fsPrice:0, fsLabel:""},
+  {name:"VIT Botol 330ml",    brand:"vit",    price:40000, unit:"box", stock:2,   minStock:30, img:"https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=400", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
+  {name:"VIT Botol 550ml",    brand:"vit",    price:45000, unit:"box", stock:200, minStock:40, img:"https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=400", promo:"Hemat", fsActive:true, fsPrice:40000, fsLabel:"Promo"},
+  {name:"VIT Botol 1.5L",     brand:"vit",    price:50000, unit:"box", stock:120, minStock:20, img:"https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=400", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
   {name:"Mizone Lychee Lemon 500ml",  brand:"mizone", price:5500, unit:"pcs", stock:150, minStock:30, img:"https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400", promo:"Favorit", fsActive:false, fsPrice:0, fsLabel:""},
   {name:"Mizone Orange Lime 500ml",   brand:"mizone", price:5500, unit:"pcs", stock:150, minStock:30, img:"https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
   {name:"Mizone Apple Guava 500ml",   brand:"mizone", price:5500, unit:"pcs", stock:150, minStock:30, img:"https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
   {name:"Mizone Passion Fruit 500ml", brand:"mizone", price:5500, unit:"pcs", stock:150, minStock:30, img:"https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400", promo:"", fsActive:false, fsPrice:0, fsLabel:""},
 ];
 
-let cart = [], lastOrder = null, curFilter = 'all';
+// State global
+let products = [];       // array produk aktif (dari Firebase)
+let productKeys = [];    // Firebase keys untuk setiap produk (produk[i] → productKeys[i])
+let cart = [];
+let lastOrder = null;
+let curFilter = 'all';
+let historyCache = [];   // cache transaksi dari Firebase
 
-// Persistent history storage (localStorage as database)
-function loadHistory(){
-  try{ return JSON.parse(localStorage.getItem('awjaya_history') || '[]'); }
-  catch(e){ return []; }
-}
-function saveHistory(h){
-  try{ localStorage.setItem('awjaya_history', JSON.stringify(h)); }
-  catch(e){ console.warn('storage full'); }
-}
-
-const fmt = n => 'Rp ' + n.toLocaleString('id-ID');
+const fmt = n => 'Rp ' + Number(n).toLocaleString('id-ID');
 const uid = () => 'ORD-' + Date.now().toString(36).toUpperCase();
 
 function stockInfo(p){
@@ -813,10 +806,108 @@ function stockInfo(p){
   return {cls:'s-ok', label:'Tersedia'};
 }
 
-/* ══ RENDER PRODUCTS ══ */
+/* ══════════════════════════════════════════════════════════════
+   FIREBASE — PRODUK (Realtime, semua user lihat sama)
+══════════════════════════════════════════════════════════════ */
+const prodRef  = db.ref('products');
+const txRef    = db.ref('transactions');
+
+// Listener produk — update otomatis ke semua user
+prodRef.on('value', snap => {
+  const data = snap.val();
+  products = [];
+  productKeys = [];
+  if(data){
+    Object.entries(data).forEach(([key, val]) => {
+      productKeys.push(key);
+      products.push(val);
+    });
+  } else {
+    // Pertama kali: isi default products ke Firebase
+    DEFAULT_PRODUCTS.forEach(p => prodRef.push(p));
+  }
+  // Sembunyikan loading & render
+  hideLoading();
+  renderProducts();
+  renderFlash();
+  syncCart();
+}, err => {
+  console.error('Firebase produk error:', err);
+  // Fallback offline: pakai default
+  products = DEFAULT_PRODUCTS.map(p => ({...p}));
+  productKeys = products.map((_,i) => 'local_' + i);
+  hideLoading();
+  renderProducts();
+  renderFlash();
+  toast('⚠️ Gagal konek database, mode offline');
+});
+
+function hideLoading(){
+  const el = document.getElementById('loadingOverlay');
+  el.classList.add('hidden');
+  setTimeout(() => el.style.display = 'none', 600);
+}
+
+// Simpan produk ke Firebase (tambah atau update)
+function fbSaveProd(data, key){
+  if(key && key.indexOf('local_') < 0){
+    // Update produk yang sudah ada
+    return prodRef.child(key).set(data);
+  } else {
+    // Tambah produk baru
+    return prodRef.push(data);
+  }
+}
+
+// Hapus produk dari Firebase
+function fbDelProd(key){
+  if(!key || key.indexOf('local_') === 0) return Promise.resolve();
+  return prodRef.child(key).remove();
+}
+
+// Update stok setelah checkout (atomic per produk)
+function fbUpdateStock(key, newStock){
+  if(!key || key.indexOf('local_') === 0) return;
+  prodRef.child(key).update({ stock: newStock });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FIREBASE — TRANSAKSI
+══════════════════════════════════════════════════════════════ */
+// Simpan transaksi baru ke Firebase
+function fbSaveTx(tx){
+  return txRef.child(tx.id).set(tx);
+}
+
+// Load semua transaksi dari Firebase
+function fbLoadHistory(callback){
+  txRef.orderByChild('time').once('value', snap => {
+    const data = snap.val();
+    const list = [];
+    if(data){
+      Object.values(data).forEach(tx => list.push(tx));
+      list.sort((a,b) => b.time.localeCompare(a.time));
+    }
+    historyCache = list;
+    callback(list);
+  });
+}
+
+// Hapus semua transaksi di Firebase
+function fbClearHistory(){
+  return txRef.remove();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RENDER PRODUK
+══════════════════════════════════════════════════════════════ */
 function renderProducts(){
   const g = document.getElementById('prodGrid');
   const list = curFilter === 'all' ? products : products.filter(p => p.brand === curFilter);
+  if(!list.length){
+    g.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text3);font-size:15px">Tidak ada produk untuk kategori ini.</div>`;
+    return;
+  }
   g.innerHTML = list.map(p => {
     const i = products.indexOf(p);
     const s = stockInfo(p);
@@ -863,7 +954,9 @@ function filterProd(f, el){
   renderProducts();
 }
 
-/* ══ FLASH SALE RENDER ══ */
+/* ══════════════════════════════════════════════════════════════
+   FLASH SALE RENDER
+══════════════════════════════════════════════════════════════ */
 function renderFlash(){
   const fg = document.getElementById('flashGrid');
   const fs = products.filter(p => p.fsActive && p.fsPrice > 0 && p.stock > 0);
@@ -883,7 +976,7 @@ function renderFlash(){
         <div class="fcard-orig">${fmt(p.price)}</div>
         <div class="fcard-price">${fmt(p.fsPrice)}</div>
         ${qty === 0
-          ? `<button class="fcard-btn" onclick="addCartFS(${i})">🔥 Beli Sekarang</button>`
+          ? `<button class="fcard-btn" onclick="addCart(${i})">🔥 Beli Sekarang</button>`
           : `<div class="qty-c" style="margin-top:10px;justify-content:center">
                <button onclick="chQty(${i},-1)">−</button><span>${qty}</span><button onclick="chQty(${i},1)">+</button>
              </div>`}
@@ -892,7 +985,9 @@ function renderFlash(){
   }).join('');
 }
 
-/* ══ CART LOGIC ══ */
+/* ══════════════════════════════════════════════════════════════
+   CART LOGIC
+══════════════════════════════════════════════════════════════ */
 function addCart(idx){
   const p = products[idx];
   if(!p || p.stock === 0) return;
@@ -907,7 +1002,7 @@ function addCart(idx){
   syncCart(); renderProducts(); renderFlash();
   toast(`✅ ${p.name} ditambahkan`);
 }
-function addCartFS(idx){ addCart(idx); }
+
 function chQty(idx, d){
   const ex = cart.find(c => c.idx === idx);
   if(!ex) return;
@@ -917,6 +1012,7 @@ function chQty(idx, d){
   else { ex.qty = newQty; }
   syncCart(); renderProducts(); renderFlash();
 }
+
 function remCart(idx){ cart = cart.filter(c => c.idx !== idx); syncCart(); renderProducts(); renderFlash(); }
 
 function syncCart(){
@@ -934,6 +1030,7 @@ function syncCart(){
   cf.style.display='block';
   ci.innerHTML = cart.map(c => {
     const p = products[c.idx];
+    if(!p) return '';
     return `<div class="citem">
       <img class="ci-img" src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=100'">
       <div class="ci-info">
@@ -959,7 +1056,9 @@ function syncCart(){
 function openCart(){ document.getElementById('cartOv').classList.add('on'); document.getElementById('cartDrawer').classList.add('on'); }
 function closeCart(){ document.getElementById('cartOv').classList.remove('on'); document.getElementById('cartDrawer').classList.remove('on'); }
 
-/* ══ CHECKOUT ══ */
+/* ══════════════════════════════════════════════════════════════
+   CHECKOUT — simpan ke Firebase
+══════════════════════════════════════════════════════════════ */
 function doCheckout(){
   if(!cart.length){ toast('❌ Keranjang kosong!'); return; }
   const now = new Date();
@@ -967,21 +1066,35 @@ function doCheckout(){
   const orderId = uid();
   lastOrder = { items: cart.map(c => ({...c, p: {...products[c.idx]}})), total, orderId, now: now.toISOString() };
 
-  // SAVE TO HISTORY DATABASE
-  const hist = loadHistory();
-  hist.unshift({
+  // Buat objek transaksi
+  const tx = {
     id: orderId,
     time: now.toISOString(),
     total,
     items: lastOrder.items.map(c => ({
       name: c.p.name, qty: c.qty, unit: c.p.unit, price: c.effPrice
     }))
+  };
+
+  // Simpan transaksi ke Firebase (REALTIME DB)
+  fbSaveTx(tx).then(() => {
+    console.log('✅ Transaksi tersimpan di Firebase:', orderId);
+  }).catch(err => {
+    console.warn('⚠️ Gagal simpan transaksi Firebase:', err);
   });
-  saveHistory(hist);
 
-  cart.forEach(c => { products[c.idx].stock -= c.qty; });
-  cart = []; syncCart(); closeCart(); renderProducts(); renderFlash();
+  // Update stok di Firebase untuk setiap produk yang dibeli
+  cart.forEach(c => {
+    const newStock = products[c.idx].stock - c.qty;
+    fbUpdateStock(productKeys[c.idx], newStock);
+  });
 
+  // Kosongkan keranjang & tutup drawer
+  cart = [];
+  syncCart();
+  closeCart();
+
+  // Tampilkan receipt
   const dateStr = now.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
   const timeStr = now.toLocaleTimeString('id-ID');
   document.getElementById('rNo').textContent   = '#' + orderId;
@@ -1001,38 +1114,24 @@ function doCheckout(){
 }
 function closeReceipt(){ document.getElementById('receiptModal').classList.remove('on'); }
 
-/* ══ PRINT RECEIPT — BLUETOOTH THERMAL PRINTER ══ */
+/* ══════════════════════════════════════════════════════════════
+   PRINT & WA & DOWNLOAD
+══════════════════════════════════════════════════════════════ */
 function printReceipt(){
   if(!lastOrder) return;
   const {items, total, orderId} = lastOrder;
   const now = new Date(lastOrder.now);
   const dateStr = now.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
   const timeStr = now.toLocaleTimeString('id-ID');
-
-  // Build thermal-style receipt (58mm / 80mm compatible)
   const pa = document.getElementById('printArea');
   pa.innerHTML = `
     <style>
-      @media print {
-        @page { size: 80mm auto; margin: 2mm; }
-        body { margin: 0; background: white; }
-      }
-      #printArea {
-        font-family: 'Courier New', monospace;
-        font-size: 11px;
-        width: 72mm;
-        color: #000;
-        background: #fff;
-        padding: 4px;
-        line-height: 1.4;
-      }
-      .pt-center { text-align: center; }
-      .pt-bold { font-weight: bold; }
-      .pt-big { font-size: 14px; font-weight: bold; }
+      @media print { @page { size: 80mm auto; margin: 2mm; } body { margin: 0; background: white; } }
+      #printArea { font-family: 'Courier New', monospace; font-size: 11px; width: 72mm; color: #000; background: #fff; padding: 4px; line-height: 1.4; }
+      .pt-center { text-align: center; } .pt-bold { font-weight: bold; } .pt-big { font-size: 14px; font-weight: bold; }
       .pt-line { border-top: 1px dashed #000; margin: 4px 0; }
       .pt-row { display: flex; justify-content: space-between; }
-      .pt-left { flex: 1; }
-      .pt-right { text-align: right; min-width: 70px; }
+      .pt-left { flex: 1; } .pt-right { text-align: right; min-width: 70px; }
       .pt-grand { font-size: 13px; font-weight: bold; border-top: 2px solid #000; padding-top: 3px; margin-top: 3px; display: flex; justify-content: space-between; }
     </style>
     <div class="pt-center pt-big">★ TOKO AW JAYA ★</div>
@@ -1054,7 +1153,6 @@ function printReceipt(){
       </div>`).join('<div style="margin:2px 0"></div>')}
     <div class="pt-line"></div>
     <div class="pt-row"><span>Subtotal</span><span>${fmt(total)}</span></div>
-    <div class="pt-row"><span>Diskon</span><span>—</span></div>
     <div class="pt-grand"><span>TOTAL</span><span>${fmt(total)}</span></div>
     <div class="pt-line"></div>
     <div class="pt-center">Terima kasih sudah berbelanja!</div>
@@ -1062,15 +1160,10 @@ function printReceipt(){
     <div class="pt-center">================================</div>
     <br><br><br>
   `;
-
-  // Trigger print
   window.print();
-
-  // Clean up after print
   setTimeout(() => { pa.innerHTML = ''; }, 2000);
 }
 
-/* ══ WA & DOWNLOAD ══ */
 function waText(){
   if(!lastOrder) return '';
   const {items, total, orderId} = lastOrder;
@@ -1114,52 +1207,89 @@ function downloadReceipt(){
   a.click();
 }
 
-/* ══ TRANSACTION HISTORY ══ */
+/* ══════════════════════════════════════════════════════════════
+   TRANSACTION HISTORY (dari Firebase)
+══════════════════════════════════════════════════════════════ */
 function renderHistory(){
-  const hist = loadHistory();
   const el = document.getElementById('histList');
-  document.getElementById('histCount').textContent = `Total: ${hist.length} transaksi`;
-  if(!hist.length){
-    el.innerHTML = `<div class="hist-empty">📭 Belum ada transaksi.<br>Riwayat akan tersimpan otomatis setiap checkout.</div>`;
-    return;
-  }
-  el.innerHTML = hist.map((h, idx) => {
-    const d = new Date(h.time);
-    const dateStr = d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
-    const timeStr = d.toLocaleTimeString('id-ID');
-    const itemSummary = h.items.slice(0,3).map(i => `${i.qty}x ${i.name}`).join(', ') + (h.items.length > 3 ? ` +${h.items.length-3} item lagi` : '');
-    return `<div class="hist-item" onclick="showHistDetail(${idx})">
-      <div class="hist-head">
-        <span class="hist-id">#${h.id}</span>
-        <span class="hist-time">${dateStr} ${timeStr}</span>
-      </div>
-      <div class="hist-total">${fmt(h.total)}</div>
-      <div class="hist-items">${itemSummary}</div>
-    </div>`;
-  }).join('');
+  el.innerHTML = `<div class="hist-empty">⏳ Memuat riwayat...</div>`;
+  fbLoadHistory(hist => {
+    document.getElementById('histCount').textContent = `Total: ${hist.length} transaksi`;
+    if(!hist.length){
+      el.innerHTML = `<div class="hist-empty">📭 Belum ada transaksi.<br>Riwayat akan tersimpan otomatis setiap checkout.</div>`;
+      return;
+    }
+    el.innerHTML = hist.map((h, idx) => {
+      const d = new Date(h.time);
+      const dateStr = d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+      const timeStr = d.toLocaleTimeString('id-ID');
+      const itemSummary = (h.items||[]).slice(0,3).map(i => `${i.qty}x ${i.name}`).join(', ') + ((h.items||[]).length > 3 ? ` +${h.items.length-3} item lagi` : '');
+      return `<div class="hist-item" onclick="showHistDetail(${idx})">
+        <div class="hist-head">
+          <span class="hist-id">#${h.id}</span>
+          <span class="hist-time">${dateStr} ${timeStr}</span>
+        </div>
+        <div class="hist-total">${fmt(h.total)}</div>
+        <div class="hist-items">${itemSummary}</div>
+      </div>`;
+    }).join('');
+  });
 }
 
 function showHistDetail(idx){
-  const hist = loadHistory();
-  const h = hist[idx];
+  const h = historyCache[idx];
   if(!h) return;
   const d = new Date(h.time);
   let msg = `🧾 Transaksi #${h.id}\n`;
   msg += `Waktu: ${d.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})} ${d.toLocaleTimeString('id-ID')}\n\n`;
   msg += `ITEM:\n`;
-  h.items.forEach(i => { msg += `• ${i.name}: ${i.qty} ${i.unit} × ${fmt(i.price)} = ${fmt(i.price*i.qty)}\n`; });
+  (h.items||[]).forEach(i => { msg += `• ${i.name}: ${i.qty} ${i.unit} × ${fmt(i.price)} = ${fmt(i.price*i.qty)}\n`; });
   msg += `\nTOTAL: ${fmt(h.total)}`;
   alert(msg);
 }
 
 function clearHistory(){
-  if(!confirm('Hapus semua riwayat transaksi?')) return;
-  saveHistory([]);
-  renderHistory();
-  toast('🗑 Riwayat transaksi dihapus');
+  if(!confirm('Hapus semua riwayat transaksi dari database?')) return;
+  fbClearHistory().then(() => {
+    historyCache = [];
+    renderHistory();
+    toast('🗑 Semua riwayat transaksi dihapus');
+  }).catch(err => {
+    toast('❌ Gagal hapus: ' + err.message);
+  });
 }
 
-/* ══ LOGO TAP → PASSWORD ══ */
+/* ══════════════════════════════════════════════════════════════
+   FLASH TIMER
+══════════════════════════════════════════════════════════════ */
+function updateTimer(){
+  const now = new Date();
+  const end = new Date(now); end.setHours(23,59,59,999);
+  let diff = Math.max(0, Math.floor((end-now)/1000));
+  const h = String(Math.floor(diff/3600)).padStart(2,'0');
+  const m = String(Math.floor((diff%3600)/60)).padStart(2,'0');
+  const s = String(diff%60).padStart(2,'0');
+  const el = document.getElementById('flashTimer');
+  if(el) el.textContent = `⏰ ${h}:${m}:${s}`;
+}
+setInterval(updateTimer, 1000);
+updateTimer();
+
+/* ══════════════════════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════════════════════ */
+let toastTmr;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTmr);
+  toastTmr = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LOGO TAP → PASSWORD
+══════════════════════════════════════════════════════════════ */
 let tapCount = 0, tapTimer = null;
 document.getElementById('logoWrap').addEventListener('click', () => {
   tapCount++;
@@ -1170,7 +1300,9 @@ document.getElementById('logoWrap').addEventListener('click', () => {
   tapTimer = setTimeout(() => tapCount = 0, 2000);
 });
 
-/* ══ PASSWORD ══ */
+/* ══════════════════════════════════════════════════════════════
+   PASSWORD
+══════════════════════════════════════════════════════════════ */
 let pwInput = '';
 function openPw(){ pwInput=''; updateDots(); document.getElementById('pwErr').textContent=''; document.getElementById('pwOverlay').classList.add('on'); }
 function closePw(){ document.getElementById('pwOverlay').classList.remove('on'); pwInput=''; updateDots(); }
@@ -1186,7 +1318,9 @@ function checkPin(){
   }
 }
 
-/* ══ ADMIN ══ */
+/* ══════════════════════════════════════════════════════════════
+   ADMIN PANEL
+══════════════════════════════════════════════════════════════ */
 function openAdmin(){
   resetForm(); renderAdmin(); renderFlashAdmin();
   document.getElementById('adminOv').classList.add('on');
@@ -1209,7 +1343,9 @@ function switchTab(name, el){
 }
 
 function renderAdmin(){
-  document.getElementById('adminList').innerHTML = products.map((p,i) => `
+  document.getElementById('adminList').innerHTML = products.length === 0
+    ? `<div style="text-align:center;padding:40px;color:var(--text3)">Memuat produk...</div>`
+    : products.map((p,i) => `
     <div class="aprod">
       <img class="aprod-img" src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=100'">
       <div class="aprod-info">
@@ -1244,11 +1380,17 @@ function renderFlashAdmin(){
   }).join('');
 }
 
-function toggleFS(i){ products[i].fsActive=false; products[i].fsPrice=0; renderFlashAdmin(); renderAdmin(); renderProducts(); renderFlash(); toast('🔇 Flash Sale dinonaktifkan'); }
+function toggleFS(i){
+  const key = productKeys[i];
+  const updated = {...products[i], fsActive:false, fsPrice:0};
+  fbSaveProd(updated, key).then(() => {
+    toast('🔇 Flash Sale dinonaktifkan');
+  });
+}
 
 function editProd(i){
   const p = products[i];
-  document.getElementById('eidx').value = i;
+  document.getElementById('eidx').value  = i;
   document.getElementById('fName').value    = p.name;
   document.getElementById('fBrand').value   = p.brand;
   document.getElementById('fPrice').value   = p.price;
@@ -1269,10 +1411,18 @@ function editProd(i){
 
 function delProd(i){
   if(!confirm(`Hapus "${products[i].name}"?`)) return;
-  cart = cart.filter(c=>c.idx!==i).map(c=>({...c,idx:c.idx>i?c.idx-1:c.idx}));
-  products.splice(i,1);
-  syncCart(); renderAdmin(); renderProducts(); renderFlash();
-  toast('🗑 Produk dihapus');
+  const key = productKeys[i];
+  // Bersihkan cart dari produk yang dihapus
+  cart = cart.filter(c => c.idx !== i);
+  // Koreksi index cart untuk produk setelah yang dihapus
+  cart = cart.map(c => ({...c, idx: c.idx > i ? c.idx - 1 : c.idx}));
+  // Hapus dari Firebase
+  fbDelProd(key).then(() => {
+    toast('🗑 Produk dihapus');
+  }).catch(err => {
+    toast('❌ Gagal hapus: ' + err.message);
+  });
+  // Pindah ke tab produk
   document.querySelectorAll('.a-tab').forEach(t=>t.classList.remove('on'));
   document.querySelectorAll('.a-sec').forEach(s=>s.classList.remove('on'));
   document.querySelectorAll('.a-tab')[0].classList.add('on');
@@ -1296,13 +1446,19 @@ function saveProduct(){
   };
   if(!d.name || !d.price){ toast('❌ Isi nama & harga!'); return; }
   if(d.fsActive && d.fsPrice > 0 && d.fsPrice >= d.price){ toast('❌ Harga Flash Sale harus lebih rendah!'); return; }
-  if(i >= 0){ products[i]=d; toast('✅ Produk diperbarui'); }
-  else{ products.push(d); toast('✅ Produk ditambahkan'); }
-  resetForm(); renderAdmin(); renderProducts(); renderFlash();
-  document.querySelectorAll('.a-tab').forEach(t=>t.classList.remove('on'));
-  document.querySelectorAll('.a-sec').forEach(s=>s.classList.remove('on'));
-  document.querySelectorAll('.a-tab')[0].classList.add('on');
-  document.getElementById('tab-prods').classList.add('on');
+
+  const key = (i >= 0) ? productKeys[i] : null;
+  fbSaveProd(d, key).then(() => {
+    toast(i >= 0 ? '✅ Produk diperbarui' : '✅ Produk ditambahkan');
+    resetForm();
+    // Pindah ke tab produk
+    document.querySelectorAll('.a-tab').forEach(t=>t.classList.remove('on'));
+    document.querySelectorAll('.a-sec').forEach(s=>s.classList.remove('on'));
+    document.querySelectorAll('.a-tab')[0].classList.add('on');
+    document.getElementById('tab-prods').classList.add('on');
+  }).catch(err => {
+    toast('❌ Gagal simpan: ' + err.message);
+  });
 }
 
 function resetForm(){
@@ -1313,63 +1469,6 @@ function resetForm(){
   document.getElementById('fFsActive').checked = false;
   document.getElementById('fhd').textContent   = '➕ Tambah Produk Baru';
 }
-
-/* ══ FLASH TIMER ══ */
-function updateTimer(){
-  const now = new Date();
-  const end = new Date(now); end.setHours(23,59,59,999);
-  let diff = Math.max(0, Math.floor((end-now)/1000));
-  const h = String(Math.floor(diff/3600)).padStart(2,'0');
-  const m = String(Math.floor((diff%3600)/60)).padStart(2,'0');
-  const s = String(diff%60).padStart(2,'0');
-  const el = document.getElementById('flashTimer');
-  if(el) el.textContent = `⏰ ${h}:${m}:${s}`;
-}
-setInterval(updateTimer, 1000);
-updateTimer();
-
-/* ══ TOAST ══ */
-let toastTmr;
-function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toastTmr); toastTmr=setTimeout(()=>el.classList.remove('show'),3000); }
-
-/* ══ INIT ══ */
-renderProducts();
-renderFlash();
-syncCart();
 </script>
-
-<!-- FIREBASE -->
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyB4LHdhX4iPHxUgaE1BXbpTjoDMOAcIIk4",
-  authDomain: "preseller-aqua.firebaseapp.com",
-  databaseURL: "https://preseller-aqua-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "preseller-aqua",
-  storageBucket: "preseller-aqua.firebasestorage.app",
-  messagingSenderId: "630633104440",
-  appId: "1:630633104440:web:2322e88855f4053864d2cd"
-};
-const app = firebase.initializeApp(firebaseConfig);
-const db  = firebase.database();
-
-// Sync transaction history to Firebase on each save
-const origSaveHistory = window.saveHistory;
-window.saveHistory = function(h){
-  try{
-    localStorage.setItem('awjaya_history', JSON.stringify(h));
-    if(h.length > 0){
-      const latest = h[0];
-      db.ref('transactions/' + latest.id).set({
-        time: latest.time,
-        total: latest.total,
-        items: latest.items
-      });
-    }
-  } catch(e){ console.warn('History save error:', e); }
-};
-</script>
-
 </body>
 </html>
